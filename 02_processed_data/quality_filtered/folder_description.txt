@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/QUALITY_FILTERED
+================================================================================
+
+[1] PURPOSE & SCOPE
+Verified rasters confirming qa_value >= 0.5 filtering and standardized nodata sentinels.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Eliminates corrupt or cloud-contaminated pixels prior to geometric clipping and spatial analysis.
+
+[3] INPUT PREREQUISITES & FORMATS
+Raw GEE GeoTIFF exports from 01_raw_data/gee_exports/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_Monthly_India_YYYY-MM_QAfiltered.tif, CH4_Seasonal_India_YYYY-Season_QAfiltered.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Nodata must be strictly set to -9999.0 across all bands. Pixel value range must be [1600, 2200] ppb.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/01_qa_qc_raster_check.py
+================================================================================

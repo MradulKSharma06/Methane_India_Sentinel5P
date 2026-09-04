@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GDAS_METEOROLOGY
+================================================================================
+
+[1] PURPOSE & SCOPE
+NOAA ARL GDAS1 (Global Data Assimilation System 1-degree) atmospheric meteorological archive.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Supplies 3D wind, temperature, and geopotential height fields to drive HYSPLIT backward trajectories.
+
+[3] INPUT PREREQUISITES & FORMATS
+Direct FTP/HTTP download from NOAA ARL: ftp://arlftp.arlhq.noaa.gov/pub/archives/gdas1/
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+gdas1.monYY.wX files (weekly binary meteorological archives for study target periods).
+
+[5] GOVERNANCE & INTEGRITY RULES
+Read-only. Files must remain uncorrupted in original binary ARL format.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/05_hysplit/01_generate_hysplit_control.py
+================================================================================

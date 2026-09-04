@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 05_OUTPUTS/MAPS
+================================================================================
+
+[1] PURPOSE & SCOPE
+High-resolution cartographic maps displaying spatial methane dynamics across India.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Visual evidence for spatial distributions, seasonal shifts, hotspots, and trajectory dispersion.
+
+[3] INPUT PREREQUISITES & FORMATS
+Processed rasters, vector boundaries, hotspot shapefiles, and trajectory lines.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Map_CH4_Spatial_Distribution_2020-2025.png, Map_Seasonal_4Panel_India.pdf,
+Map_Jharia_Coalfield_Hotspots_Plumes.png, Map_PSCF_Source_Ranking.png.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Resolution: 300+ DPI. Coordinate grid, north arrow, scale bar, and colorbar units (ppb) required.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Generated via Matplotlib / Cartopy scripts in 03_scripts/.
+================================================================================

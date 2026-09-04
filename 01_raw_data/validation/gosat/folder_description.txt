@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/VALIDATION/GOSAT
+================================================================================
+
+[1] PURPOSE & SCOPE
+Greenhouse gases Observing SATellite (GOSAT TANSO-FTS) and Blended TROPOMI+GOSAT products (Balasus et al., 2023).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Serves as secondary cross-satellite validation to confirm TROPOMI regional trends and check albedo artifacts.
+
+[3] INPUT PREREQUISITES & FORMATS
+NIES GOSAT Level 2 / Harvard Blended TROPOMI+GOSAT public repository.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+GOSAT_XCH4_India_2020_2025.nc, Blended_TROPOMI_GOSAT_Monthly.nc.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Evaluate spatial agreement over arid Western India and coal-mining basins.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/02_sens_slope_trend_analysis.py
+================================================================================

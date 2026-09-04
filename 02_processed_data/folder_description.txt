@@ -1,0 +1,25 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA (INTERMEDIATE SCIENTIFIC ARTIFACTS)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses all derived, cleaned, clipped, quality-verified, and analytical scientific datasets.
+Represents the intermediate processing state between immutable raw data and final figures/tables.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Stage 1 through Stage 4 of the research pipeline. Derived entirely via reproducible Python scripts.
+
+[3] INPUT PREREQUISITES & FORMATS
+GeoTIFF (.tif), ESRI Shapefile (.shp), GeoJSON (.geojson), CSV (.csv), NumPy arrays (.npy).
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+quality_filtered/, rasters_clipped/, anomalies/, vector_hotspots/, tabular_time_series/,
+attribution/, statistics/, hysplit/
+
+[5] GOVERNANCE & INTEGRITY RULES
+EVERY ARTIFACT IN THIS DIRECTORY MUST BE FULLY REPRODUCIBLE FROM 01_RAW_DATA USING 03_SCRIPTS.
+No manual GIS editing or external manual file manipulation is permitted.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Populated sequentially by scripts in 03_scripts/02_preprocessing/ through 03_scripts/05_hysplit/.
+================================================================================

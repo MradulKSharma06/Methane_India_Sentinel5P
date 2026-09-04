@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/HYSPLIT/PSCF_CWT
+================================================================================
+
+[1] PURPOSE & SCOPE
+Gridded Potential Source Contribution Function (PSCF) and Concentration-Weighted Trajectory (CWT) rasters.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Transforms individual trajectory lines into a statistically robust spatial probability surface of emission sources.
+
+[3] INPUT PREREQUISITES & FORMATS
+Trajectory endpoint files and co-located satellite methane anomaly observations.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+PSCF_Grid_Jharia_72h.tif, CWT_Grid_India_2020-2025.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Grid resolution: 0.25 deg. Weighting function W(n_ij) applied to reduce small-sample statistical noise.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/05_hysplit/02_trajectory_clustering_pscf_cwt.py
+================================================================================

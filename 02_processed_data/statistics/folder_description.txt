@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/STATISTICS
+================================================================================
+
+[1] PURPOSE & SCOPE
+Statistical modeling outputs: Sen's slopes, Mann-Kendall tests, ANOVA tables, and correlation matrices.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Supplies rigorous statistical significance values and confidence intervals for thesis chapters and paper.
+
+[3] INPUT PREREQUISITES & FORMATS
+Tabular time series from tabular_time_series/ and attribution matrices.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Trend_SensSlope_Districts_Summary.csv, ANOVA_SeasonalSignificance_Results.csv, Correlation_NO2_CO_CH4.csv.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Always report 95% confidence intervals and p-values alongside regression slopes.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/01_seasonal_data_density.py through 04_copollutant_correlation.py
+================================================================================

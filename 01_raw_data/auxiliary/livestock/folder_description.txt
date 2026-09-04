@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY/LIVESTOCK
+================================================================================
+
+[1] PURPOSE & SCOPE
+Gridded Livestock of the World (GLW v4) spatial density distributions.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Allows isolation of enteric fermentation methane contributions from rural ruminant populations.
+
+[3] INPUT PREREQUISITES & FORMATS
+GeoTIFF rasters from FAO / livestock.geo-wiki.org (heads per square kilometer).
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+GLW4_DA_Bovines_India.tif, GLW4_DA_Buffaloes_India.tif, GLW4_DA_SmallRuminants_India.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Maintain density units (heads/km2) and align with district polygons.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/01_build_district_attribution_matrix.py
+================================================================================

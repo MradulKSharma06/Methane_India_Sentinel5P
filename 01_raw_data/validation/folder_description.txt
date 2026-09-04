@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/VALIDATION
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses independent ground-truth (TCCON) and cross-sensor satellite (GOSAT) benchmark data.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Used to quantify satellite retrieval biases and evaluate TROPOMI column accuracy.
+
+[3] INPUT PREREQUISITES & FORMATS
+CSV, NetCDF, ASCII station data.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+tccon/, gosat/
+
+[5] GOVERNANCE & INTEGRITY RULES
+Acknowledge the absence of operational in-situ TCCON stations inside Indian borders.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/04_copollutant_correlation.py
+================================================================================

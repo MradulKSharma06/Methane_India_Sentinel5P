@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 06_THESIS_AND_PRESENTATION/SLIDES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Oral presentation slide outlines, slide deck notes, and speaking scripts for thesis defense.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Communicates research motivation, methodology, findings, and policy implications to academic committees.
+
+[3] INPUT PREREQUISITES & FORMATS
+Synthesized findings and key figures from 05_outputs/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+presentation_outline.md, slide_deck_notes.md.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Focus on high-impact visuals, concise bullet points, and clear takeaway messages.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Authored for thesis defense / conference presentations.
+================================================================================

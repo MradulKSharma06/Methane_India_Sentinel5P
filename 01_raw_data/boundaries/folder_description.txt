@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/BOUNDARIES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses Census 2011 administrative boundaries for Country, States, and Districts.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Defines the spatial aggregation units and compound keys (ST_CODE + DT_CODE) for all zonal and attribution joins.
+
+[3] INPUT PREREQUISITES & FORMATS
+ESRI Shapefiles (.shp, .shx, .dbf, .prj) in EPSG:4326.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Country/, States/, Districts/
+
+[5] GOVERNANCE & INTEGRITY RULES
+Ensure consistent vintage (Census 2011). Never mix 2001 and 2011 district geometries.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/02_clip_resample_rasters.py, 03_scripts/03_attribution/01_build_district_attribution_matrix.py
+================================================================================

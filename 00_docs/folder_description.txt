@@ -1,0 +1,36 @@
+================================================================================
+FOLDER DESCRIPTION: 00_DOCS (DOCUMENTATION, METADATA & BIBLIOGRAPHY)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Contains foundational project documentation, variable data dictionaries,
+the complete BibTeX citation database, literature review logs, and research
+hypotheses guiding the Methane Over India research project.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Acts as the central reference repository for parameter definitions, satellite
+band specifications, quality criteria (qa_value >= 0.5), coordinate systems,
+and publication bibliographies. All scripts and chapter drafts must align with
+definitions established here.
+
+[3] INPUT PREREQUISITES & FORMATS
+- Formats: Markdown (.md), BibTeX (.bib), Comma-Separated Values (.csv), Excel (.xlsx)
+- Standards: UTF-8 encoding, DOI hyperlinks, ISO date conventions (YYYY-MM-DD).
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+- README.md: Detailed overview and guide to project documentation.
+- folder_description.txt: This standardized ASCII descriptor.
+- data_dictionary.md: Exhaustive catalog of satellite products, auxiliary datasets,
+  units, spatial resolutions, coordinate reference systems, and nodata sentinels.
+- references.bib: Master BibTeX database containing 15 cited journal articles.
+- reading_log.csv: Tabular matrix tracking papers, methodologies, and findings.
+- reading_log.md: Formatted literature synthesis highlighting research gaps.
+
+[5] GOVERNANCE & INTEGRITY RULES
+- All physical units, band names, and formulas must match peer-reviewed literature.
+- No script writes to this folder during processing; it is modified only when
+  documenting new parameters or literature citations.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+- Maintained manually and referenced across all processing and statistics modules.
+================================================================================

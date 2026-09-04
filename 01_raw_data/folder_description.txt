@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA (IMMUTABLE RAW DATA REPOSITORY)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Acts as the single source of truth for all external raw datasets (GEE exports, GDAS meteorology,
+auxiliary thematic grids, validation observations, and administrative boundary shapefiles).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Stage 0 of the research pipeline. Upstream data provider for all preprocessing scripts.
+
+[3] INPUT PREREQUISITES & FORMATS
+GeoTIFF (.tif), NetCDF (.nc), ESRI Shapefile (.shp), GeoJSON, CSV (.csv), ARL packed binary.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Unmodified raw downloads strictly conforming to the project data dictionary.
+
+[5] GOVERNANCE & INTEGRITY RULES
+HARD RULE: STRICTLY READ-ONLY & WRITE-ONCE AFTER CREATION. NO SCRIPT EVER OVERWRITES OR MODIFIES FILES HERE.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Populated by 03_scripts/01_gee_export/ or external data acquisition scripts. Never written to by preprocessing.
+================================================================================

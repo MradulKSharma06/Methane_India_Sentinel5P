@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/BOUNDARIES/DISTRICTS
+================================================================================
+
+[1] PURPOSE & SCOPE
+District administrative boundary polygon layer for India (Census 2011 vintage).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Critical spatial backbone for compound key joins (ST_CODE + DT_CODE) and district attribution matrix.
+
+[3] INPUT PREREQUISITES & FORMATS
+Shapefile / GeoJSON containing ST_CODE, ST_NAME, DT_CODE, and DT_NAME.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+India_Districts_2011.shp (containing exactly 594 or 640 consistent Census 2011 districts).
+
+[5] GOVERNANCE & INTEGRITY RULES
+MANDATORY: COMP_KEY = ST_CODE + '_' + DT_CODE. Never join on district name string alone.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/01_build_district_attribution_matrix.py
+================================================================================

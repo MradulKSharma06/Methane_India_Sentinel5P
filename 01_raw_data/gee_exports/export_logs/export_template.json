@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GEERasterExportMetadata",
+  "description": "Metadata sidecar capturing exact export parameters from Google Earth Engine",
+  "export_id": "CH4_Monthly_India_2023-06",
+  "dataset_collection_id": "COPERNICUS/S5P/OFFL/L3_CH4",
+  "target_band": "CH4_column_volume_mixing_ratio_dry_air_bias_corrected",
+  "qa_band": "qa_value",
+  "qa_threshold_applied": 0.5,
+  "spatial_extent": {
+    "region_asset": "users/researcher/india_boundary_2011",
+    "bounding_box": [
+      68.1,
+      6.7,
+      97.4,
+      37.1
+    ],
+    "crs": "EPSG:4326",
+    "export_scale_deg": 0.01
+  },
+  "temporal_extent": {
+    "aggregation_type": "Monthly",
+    "start_date": "2023-06-01",
+    "end_date": "2023-06-30",
+    "reducer": "ee.Reducer.mean()"
+  },
+  "gee_task_parameters": {
+    "max_pixels": 10000000000000,
+    "export_timestamp_utc": "2026-09-04T07:00:00Z",
+    "task_id": "GEE_TASK_PLACEHOLDER"
+  }
+}

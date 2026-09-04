@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 05_OUTPUTS/CHARTS
+================================================================================
+
+[1] PURPOSE & SCOPE
+Publication-ready scientific diagrams, trend regressions, and correlation scatterplots.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Supplies statistical charts for manuscript results and thesis chapters.
+
+[3] INPUT PREREQUISITES & FORMATS
+Tabular time series, attribution CSVs, and statistical model outputs.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Chart_SensSlope_National_Trend.pdf, Chart_Seasonal_KruskalWallis_Boxplots.png,
+Chart_NO2_CO_Correlation_Scatter.png, Chart_EDGAR_vs_TROPOMI_Sector_Bar.pdf.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Consistent typography, high-contrast accessible palettes, clear axis titles with units.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/*
+================================================================================

@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY/RICE_CROP_CALENDAR
+================================================================================
+
+[1] PURPOSE & SCOPE
+Crop phenology, sowing, flooding, and transplanting calendar for Indian rice ecosystems.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Validates seasonal methane pulses against documented anaerobic paddy flooding stages (Kharif vs. Rabi).
+
+[3] INPUT PREREQUISITES & FORMATS
+IRRI / ICAR / Ministry of Agriculture statistical reports and tabular matrices.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Rice_Crop_Calendar_India_States.csv with sowing, flooding, peak tillering, and harvest windows.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Cross-reference against state-level district seasonal time series.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/01_build_district_attribution_matrix.py
+================================================================================

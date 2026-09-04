@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/BOUNDARIES/STATES
+================================================================================
+
+[1] PURPOSE & SCOPE
+State administrative boundary polygon layer for India (Census 2011).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Used for state-level zonal statistics, seasonal aggregation, and regional trend comparisons.
+
+[3] INPUT PREREQUISITES & FORMATS
+Shapefile / GeoJSON with standardized ST_CODE and ST_NAME fields.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+India_States_2011.shp with 35 States / Union Territories.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Attribute table must contain standardized 2-digit ST_CODE.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/04_extract_zonal_timeseries.py
+================================================================================

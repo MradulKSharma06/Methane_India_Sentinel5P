@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/HYSPLIT/TRAJECTORIES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Parsed and standardized 72-hour HYSPLIT backward trajectories initiated from top anomaly days.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Traces air parcel history backwards to identify geographical origin of methane plumes.
+
+[3] INPUT PREREQUISITES & FORMATS
+NOAA GDAS1 meteorology and top-decile methane anomaly event coordinates.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Trajectory_HYSPLIT_{Site}_{YYYY-MM-DD}_{AGL}m.geojson, Trajectory_Summary_Catalog.csv.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Receptors: Jharia Coalfield, Central Gangetic Plain, Western Rice Belt. Arrival heights: 500m, 1000m, 1500m AGL.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/05_hysplit/01_generate_hysplit_control.py
+================================================================================

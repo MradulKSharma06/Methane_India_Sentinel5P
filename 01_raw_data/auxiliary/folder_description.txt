@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY
+================================================================================
+
+[1] PURPOSE & SCOPE
+Hosts external sectoral, land-cover, coal-mining, agricultural, and inventory datasets.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Provides contextual datasets for multi-layer spatial overlay, sectoral attribution, and inventory reconciliation.
+
+[3] INPUT PREREQUISITES & FORMATS
+Raster (.tif), Vector (.shp, .geojson), Tabular (.csv).
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+landcover/, coal_mines/, edgar_inventory/, nasa_firms/, livestock/, rice_crop_calendar/, wetlands/
+
+[5] GOVERNANCE & INTEGRITY RULES
+Read-only after initial ingest. Keep provenance notes in data_dictionary.md.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/*
+================================================================================

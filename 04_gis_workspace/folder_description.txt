@@ -1,0 +1,24 @@
+================================================================================
+FOLDER DESCRIPTION: 04_GIS_WORKSPACE (CARTOGRAPHIC INTEGRATION & VISUALIZATION)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses the master QGIS workspace project and styling layers for interactive inspection,
+spatial verification, and publication map composition.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Interactive visual exploration and cartographic composition layer.
+
+[3] INPUT PREREQUISITES & FORMATS
+QGIS project file (.qgz / .qgs), QGIS layer styles (.qml), spatial rasters and shapefiles.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Methane_India_Master.qgs, layer_styles/, symbology palettes.
+
+[5] GOVERNANCE & INTEGRITY RULES
+All data sources linked within the QGIS project must use relative paths to 01_raw_data
+and 02_processed_data. CRS must be strictly EPSG:4326.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Interactive GIS desktop analysis (QGIS 3.28+ LTR).
+================================================================================

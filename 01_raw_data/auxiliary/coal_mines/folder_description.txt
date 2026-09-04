@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY/COAL_MINES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Global Energy Monitor (GEM) Global Coal Mine Tracker database for Indian coalfields.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Provides spatial points, operational status, capacity, and basin identities (e.g., Jharia, Raniganj).
+
+[3] INPUT PREREQUISITES & FORMATS
+GEM Coal Mine Tracker CSV or GeoJSON download: https://globalenergymonitor.org/
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+GEM_CoalMines_India_2024.csv / .geojson with coordinates and mine metadata.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Verify presence and operational status of Damodar Valley / Jharia coalfield entries.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/03_hotspot_landcover_mine_overlay.py, 03_scripts/05_hysplit/03_jharia_terrain_bias_test.py
+================================================================================

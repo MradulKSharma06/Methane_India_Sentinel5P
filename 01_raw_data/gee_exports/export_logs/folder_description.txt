@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS/EXPORT_LOGS
+================================================================================
+
+[1] PURPOSE & SCOPE
+JSON metadata sidecar files logged for every raster export from Google Earth Engine.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Ensures scientific reproducibility by recording exact date bounds, asset IDs, scale, and CRS.
+
+[3] INPUT PREREQUISITES & FORMATS
+JSON format. One sidecar per export task matching raster filename stem.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Export log files: {RasterStem}.json containing metadata schema.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Must be populated automatically on export task submission.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/*
+================================================================================

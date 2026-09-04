@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS/NO2_SEASONAL
+================================================================================
+
+[1] PURPOSE & SCOPE
+Seasonal Sentinel-5P TROPOMI tropospheric NO2 column composites.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Used for multi-pollutant co-emission ratio analysis (dCH4/dNO2) to trace thermal combustion.
+
+[3] INPUT PREREQUISITES & FORMATS
+GEE Collection: COPERNICUS/S5P/OFFL/L3_NO2. qa_value >= 0.75.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+NO2_Seasonal_India_YYYY-Season.tif (24 GeoTIFF files). Units: mol/m2.
+
+[5] GOVERNANCE & INTEGRITY RULES
+CRS: EPSG:4326. Grid resolution matches CH4 composite grid exactly.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/02_export_s5p_no2_co.py
+================================================================================

@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 06_THESIS_AND_PRESENTATION/CHAPTERS
+================================================================================
+
+[1] PURPOSE & SCOPE
+Complete draft chapters of the research manuscript / thesis in GitHub-flavored Markdown.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Houses core narrative, mathematical formulations, literature synthesis, and scientific interpretations.
+
+[3] INPUT PREREQUISITES & FORMATS
+References from 00_docs/references.bib, outputs from 05_outputs/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+01_introduction.md, 02_literature_review.md, 03_data_and_methodology.md,
+04_results_and_discussion.md, 05_conclusion.md.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Ensure rigorous academic tone, full LaTeX math formulations, and complete citation keys.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Authored and edited collaboratively.
+================================================================================

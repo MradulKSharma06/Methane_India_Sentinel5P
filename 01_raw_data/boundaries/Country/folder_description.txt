@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/BOUNDARIES/COUNTRY
+================================================================================
+
+[1] PURPOSE & SCOPE
+National boundary polygon for the Republic of India (Survey of India / DataMeet aligned).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Used to clip GEE rasters and generate uniform national research study extent.
+
+[3] INPUT PREREQUISITES & FORMATS
+ESRI Shapefile (.shp, .shx, .dbf, .prj) or GeoJSON in EPSG:4326.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+India_Country_Boundary_2011.shp.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Must strictly maintain official administrative cartographic boundaries.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/02_clip_resample_rasters.py
+================================================================================

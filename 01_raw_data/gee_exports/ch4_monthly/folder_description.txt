@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS/CH4_MONTHLY
+================================================================================
+
+[1] PURPOSE & SCOPE
+Monthly Sentinel-5P TROPOMI XCH4 composites across India (2020-01 to 2025-12).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Fed into zonal district extraction, monthly trend regressions, and seasonal gap analysis.
+
+[3] INPUT PREREQUISITES & FORMATS
+GEE Collection: COPERNICUS/S5P/OFFL/L3_CH4. qa_value >= 0.5 applied pre-composite.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_Monthly_India_YYYY-MM.tif (72 GeoTIFF files covering 2020-01 to 2025-12).
+
+[5] GOVERNANCE & INTEGRITY RULES
+File naming: CH4_Monthly_India_YYYY-MM.tif. EPSG:4326. Scale ~0.01 deg.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/01_export_s5p_ch4.py
+================================================================================

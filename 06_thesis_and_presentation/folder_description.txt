@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 06_THESIS_AND_PRESENTATION (MANUSCRIPT, DEFENSE SLIDES & ASSETS)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses the complete research paper / master thesis manuscript chapters, defense presentation slides,
+and finalized publication figure layouts.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Final synthesis and academic dissemination stage.
+
+[3] INPUT PREREQUISITES & FORMATS
+Markdown (.md), LaTeX / Overleaf source, PowerPoint / Keynote / Marp presentation decks.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+chapters/, slides/, figures_final/
+
+[5] GOVERNANCE & INTEGRITY RULES
+All citations must link to 00_docs/references.bib. All numbers must strictly match 05_outputs/tables.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Author synthesis supported by automated figures and tables.
+================================================================================

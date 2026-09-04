@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/VALIDATION/TCCON
+================================================================================
+
+[1] PURPOSE & SCOPE
+Total Carbon Column Observing Network (TCCON) ground-based Fourier Transform Spectrometer XCH4 observations.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Provides ground-truth validation benchmark for Sentinel-5P TROPOMI column retrievals.
+
+[3] INPUT PREREQUISITES & FORMATS
+TCCON Data Archive (Caltech): https://tccon-wiki.caltech.edu/. Nearest regional stations.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+TCCON_{StationName}_XCH4_2020_2025.csv / .nc files. Explicitly note lack of in-situ stations inside India.
+
+[5] GOVERNANCE & INTEGRITY RULES
+State limitation clearly: nearest stations outside India used for transfer validation (Sha et al., 2021).
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/04_copollutant_correlation.py
+================================================================================

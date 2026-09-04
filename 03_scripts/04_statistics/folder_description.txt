@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 03_SCRIPTS/04_STATISTICS
+================================================================================
+
+[1] PURPOSE & SCOPE
+Statistical modeling: Sen's slope trend regression, seasonal ANOVA/Kruskal-Wallis, and co-pollutant correlation.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Quantifies statistical significance, confidence bounds, and observation density (monsoon cloud gap).
+
+[3] INPUT PREREQUISITES & FORMATS
+Attribution matrices, tabular time series, and co-pollutant rasters.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+01_seasonal_data_density.py, 02_sens_slope_trend_analysis.py, 03_seasonal_anova_kruskal.py, 04_copollutant_correlation.py
+
+[5] GOVERNANCE & INTEGRITY RULES
+Report p-values and 95% confidence intervals; never rely solely on visual trend slopes.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Executed fourth in pipeline.
+================================================================================

@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY/NASA_FIRMS
+================================================================================
+
+[1] PURPOSE & SCOPE
+NASA FIRMS active fire and thermal anomaly data (MODIS & VIIRS 375m).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Identifies crop residue burning episodes (post-monsoon paddy in Punjab/Haryana, pre-monsoon in Central India).
+
+[3] INPUT PREREQUISITES & FORMATS
+NASA Earthdata FIRMS CSV download with FRP (Fire Radiative Power): https://firms.modaps.eosdis.nasa.gov/
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+FIRMS_India_2020_2025.csv containing latitude, longitude, acq_date, frp, confidence.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Filter for high-confidence detections (>80% or nominal/high).
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/03_hotspot_landcover_mine_overlay.py
+================================================================================

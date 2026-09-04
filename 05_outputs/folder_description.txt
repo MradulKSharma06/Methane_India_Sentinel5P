@@ -1,0 +1,24 @@
+================================================================================
+FOLDER DESCRIPTION: 05_OUTPUTS (PUBLICATION FIGURES, CHARTS & TABLES)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses all rendered publication-grade figures, cartographic maps, statistical charts,
+and LaTeX/CSV summary tables.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Deliverable generation stage. Feeds directly into manuscript and thesis chapters.
+
+[3] INPUT PREREQUISITES & FORMATS
+Generated via automated scripts in 03_scripts/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+maps/, charts/, tables/
+
+[5] GOVERNANCE & INTEGRITY RULES
+HARD RULE 2: EVERYTHING IN THIS FOLDER MUST TRACE BACK TO A SCRIPT IN 03_SCRIPTS.
+No hand-drawn or manually modified figures permitted. Standard: 300+ DPI or vector (PDF/SVG).
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/04_statistics/, 03_scripts/05_hysplit/, 03_scripts/03_attribution/
+================================================================================

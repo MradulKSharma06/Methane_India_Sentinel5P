@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/ANOMALIES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Absolute (ppb) and relative (%) methane anomaly rasters computed relative to 2020-2022 baseline.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Isolates local and regional emission enhancements above background atmospheric mixing ratios.
+
+[3] INPUT PREREQUISITES & FORMATS
+Clipped monthly and seasonal rasters from rasters_clipped/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_AbsAnomaly_YYYY_vs_2020-2022Baseline.tif, CH4_RelAnomaly_YYYY-Season_vs_Baseline.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+State both target period and baseline explicitly in the filename. Formula: Anomaly = Target - Baseline.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/03_compute_ch4_anomalies.py
+================================================================================

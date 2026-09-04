@@ -1,0 +1,23 @@
+================================================================================
+FOLDER DESCRIPTION: 05_OUTPUTS/TABLES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Formatted CSV and LaTeX summary tables ready for manuscript inclusion.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Provides quantitative metrics, confidence intervals, p-values, and district rankings.
+
+[3] INPUT PREREQUISITES & FORMATS
+Attribution matrices and statistical model summary outputs.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Table1_Seasonal_Zonal_Statistics.csv, Table2_Top20_Methane_Hotspots_Attribution.csv,
+Table3_EDGAR_Sectoral_Comparison.tex, Table4_SensSlope_District_Trends.tex.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Include explicit units, sample counts, and significance notation (* p<0.05, ** p<0.01).
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/ and 03_scripts/04_statistics/
+================================================================================

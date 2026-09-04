@@ -1,0 +1,16 @@
+CitationKey,Year,FirstAuthor,Journal,DOI,ThematicArea,RelevanceToProject,Status
+mathew_leveraging_2026,2026,Mathew,Atmos. Chem. Phys.,10.5194/acp-26-4453-2026,Inversion & Modeling,WRF-GHG + TROPOMI over India; reports EDGAR overestimates India emissions by 13-24%,Reviewed
+zheng_methane_2026,2026,Zheng,In Review,10.21203/rs.3.rs-10557698/v1,Transport Bias,Theoretical foundation for terrain-transport bias at coal basins (Shanxi case study),Reviewed
+deepshikha_regional_2025,2025,Deepshikha,Environ. Sci. Technol.,10.2021/acs.est.4c06201,Regional Trends,Comparative methane trends in coal basins across India China and USA,Reviewed
+siddiqui_detecting_2024,2024,Siddiqui,J. Indian Soc. Remote Sens.,10.1007/s12524-024-01925-y,Plume Detection,EMIT + Sentinel-5P TROPOMI point source plumes over Indian landscapes,Reviewed
+suthar_analyzing_2024,2024,Suthar,Urban Clim.,10.1016/j.uclim.2024.102174,Urban Methane,TROPOMI methane emissions across five major Indian metropolitan centers,Reviewed
+liu_recent_2026,2026,Liu,GISci. Remote Sens.,10.1080/15481603.2026.2650822,Review,State-of-the-art review on TROPOMI methane source detection and algorithms,Reviewed
+balasus_blended_2023,2023,Balasus,Atmos. Meas. Tech.,10.5194/amt-16-3787-2023,Product Blending,ML-based blending of TROPOMI + GOSAT to correct albedo and striping biases,Reviewed
+dubey_comparing_2023,2023,Dubey,Atmos. Environ. X,10.1016/j.aeaoa.2022.100198,Inventory Comparison,Framework for comparing satellite-inferred emissions vs. bottom-up inventories,Reviewed
+song_spatial_2023,2023,Song,Remote Sens.,10.3390/rs15133389,Monsoon Asia,Multi-sensor analysis of spatial-temporal methane dynamics in Monsoon Asia,Reviewed
+hari_then_2022,2022,Hari,Aerosol Air Qual. Res.,10.4209/aaqr.210354,COVID-19 Impact,Atmospheric methane anomalies over India during COVID-19 pandemic lockdowns,Reviewed
+sha_validation_2021,2021,Sha,Atmos. Meas. Tech.,10.5194/amt-14-6249-2021,Validation,Validation of TROPOMI CH4 and CO against TCCON and NDACC stations,Reviewed
+qu_global_2021,2021,Qu,Atmos. Chem. Phys.,10.5194/acp-21-14159-2021,Global Inversion,Comparative global inversion highlighting albedo artifacts in Asian rice basins,Reviewed
+lorente_methane_2021,2021,Lorente,Atmos. Meas. Tech.,10.5194/amt-14-665-2021,Retrieval Algorithm,RemoTeC algorithm update albedo correction and TCCON validation (-3.4 ppb bias),Reviewed
+de_gouw_daily_2020,2020,De Gouw,Sci. Rep.,10.1038/s41598-020-57678-4,Co-pollutant Tracers,Correlation of TROPOMI methane with NO2 over fossil fuel basins,Reviewed
+tundam_remote_2026,2026,Tundam,Environments,10.3390/environments13060320,Rice & Climate,ENSO and precipitation impacts on seasonal satellite methane in Asian rice systems,Reviewed

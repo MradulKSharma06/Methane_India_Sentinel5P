@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/HYSPLIT
+================================================================================
+
+[1] PURPOSE & SCOPE
+Contains atmospheric backward trajectory endpoints and spatial source-ranking probability grids.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Supplies atmospheric transport evidence to test terrain-transport bias and attribute upwind source regions.
+
+[3] INPUT PREREQUISITES & FORMATS
+Raw .tdump files, GDAS1 meteorological records.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+trajectories/, pscf_cwt/
+
+[5] GOVERNANCE & INTEGRITY RULES
+Ensure exact matching of trajectory arrival times with satellite overpass windows (~13:30 LST).
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/05_hysplit/*
+================================================================================

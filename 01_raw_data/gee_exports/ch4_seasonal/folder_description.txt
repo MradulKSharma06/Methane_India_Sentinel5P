@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS/CH4_SEASONAL
+================================================================================
+
+[1] PURPOSE & SCOPE
+Seasonal Sentinel-5P TROPOMI XCH4 composites across India (2020 to 2025).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Fed into seasonal ANOVA/Kruskal-Wallis testing, co-pollutant analysis, and anomaly mapping.
+
+[3] INPUT PREREQUISITES & FORMATS
+Fixed season windows: Winter (DJF), PreMonsoon (MAM), Monsoon (JJAS), PostMonsoon (ON).
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_Seasonal_India_YYYY-[Winter|PreMonsoon|Monsoon|PostMonsoon].tif (24 files).
+
+[5] GOVERNANCE & INTEGRITY RULES
+Fixed 4-season spelling must be maintained across all 24 rasters.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/01_export_s5p_ch4.py
+================================================================================

@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS/ERA5_METEOROLOGY
+================================================================================
+
+[1] PURPOSE & SCOPE
+Monthly and seasonal ERA5-Land surface meteorological grids (u10, v10, tp, blh).
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Used for plume offset analysis, seasonal dispersion diagnostics, and wind vector overlays.
+
+[3] INPUT PREREQUISITES & FORMATS
+GEE Collection: ECMWF/ERA5_LAND/MONTHLY_BY_HOUR. Band u10, v10, tp.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+ERA5_Monthly_India_YYYY-MM.tif and ERA5_Seasonal_India_YYYY-Season.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Bilinear resampling to align with S5P 0.01 deg grid. Explicit units check: wind m/s, tp mm.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/03_export_era5_land.py
+================================================================================

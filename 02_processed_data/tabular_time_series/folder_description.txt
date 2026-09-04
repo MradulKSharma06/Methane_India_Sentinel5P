@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/TABULAR_TIME_SERIES
+================================================================================
+
+[1] PURPOSE & SCOPE
+Extracted monthly and seasonal zonal statistics aggregated by national, state, and district levels.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Serves as the numerical backbone for statistical trend regression, ANOVA testing, and time-series plots.
+
+[3] INPUT PREREQUISITES & FORMATS
+Clipped rasters and administrative boundary shapefiles.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_TimeSeries_Monthly_Districts_2020-2025.csv, CH4_TimeSeries_Seasonal_States.csv.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Mandatory compound primary key (COMP_KEY = ST_CODE + '_' + DT_CODE) on all district rows.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/04_extract_zonal_timeseries.py
+================================================================================

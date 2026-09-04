@@ -1,0 +1,25 @@
+================================================================================
+FOLDER DESCRIPTION: 03_SCRIPTS (PIPELINE AUTOMATION & SCIENTIFIC CODE)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Houses all Python and Google Earth Engine automated processing scripts,
+statistical models, trajectory drivers, and GIS attribution routines.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+The computational engine of the research repository. Transforms raw data to final outputs.
+
+[3] INPUT PREREQUISITES & FORMATS
+Python 3.10+, Google Earth Engine Python API, GDAL/GEOS/PROJ system dependencies.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+01_gee_export/, 02_preprocessing/, 03_attribution/, 04_statistics/, 05_hysplit/,
+requirements.txt, env_log.txt
+
+[5] GOVERNANCE & INTEGRITY RULES
+HARD RULE 2: ALL OUTPUTS MUST BE PRODUCED VIA THESE SCRIPTS. NO HAND MODIFICATIONS.
+HARD RULE 3: SPATIAL JOINS MUST USE COMPOUND KEYS (ST_CODE + DT_CODE) AND ASSERT ROW COUNTS.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Run sequentially according to the Order of Operations specified in the master README.
+================================================================================

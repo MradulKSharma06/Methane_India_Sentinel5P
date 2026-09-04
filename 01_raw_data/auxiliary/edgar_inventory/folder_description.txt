@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/AUXILIARY/EDGAR_INVENTORY
+================================================================================
+
+[1] PURPOSE & SCOPE
+EDGAR v8.0 FT2022 gridded methane emission inventory disaggregated by IPCC category.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Serves as the bottom-up reference inventory for top-down vs. bottom-up divergence analysis.
+
+[3] INPUT PREREQUISITES & FORMATS
+JRC EDGAR NetCDF/ASCII gridded downloads (0.1 x 0.1 deg): https://edgar.jrc.ec.europa.eu/
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+EDGAR_CH4_IPCC_1B1_SolidFuels.nc, IPCC_4A_Enteric.nc, IPCC_4C_Rice.nc, IPCC_6A_SolidWaste.nc.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Extract by individual IPCC sector; do NOT rely solely on national aggregated totals.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/02_extract_edgar_sectors.py
+================================================================================

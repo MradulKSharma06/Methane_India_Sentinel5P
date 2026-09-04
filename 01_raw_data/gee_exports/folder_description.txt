@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 01_RAW_DATA/GEE_EXPORTS
+================================================================================
+
+[1] PURPOSE & SCOPE
+Hosts multi-temporal raster composites exported from Google Earth Engine for S5P and ERA5-Land.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Primary input folder for preprocessing, QA verification, clipping, and anomaly generation.
+
+[3] INPUT PREREQUISITES & FORMATS
+GEE task exports directly to Cloud Storage / Google Drive, downloaded here as GeoTIFF.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+ch4_monthly/, ch4_seasonal/, ch4_yearly/, no2_seasonal/, co_seasonal/, era5_meteorology/, export_logs/
+
+[5] GOVERNANCE & INTEGRITY RULES
+Never overwrite raw downloads. Record export parameters in export_logs/ JSON sidecars.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/01_gee_export/ scripts.
+================================================================================

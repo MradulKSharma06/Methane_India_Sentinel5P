@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/ATTRIBUTION
+================================================================================
+
+[1] PURPOSE & SCOPE
+Comprehensive district-level attribution matrix linking methane anomalies to candidate sources.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Determines fractional attribution of methane enhancements to coal mining, rice, livestock, and waste.
+
+[3] INPUT PREREQUISITES & FORMATS
+Zonal statistics, GEM coal mine database, WorldCover 10m cropland, and EDGAR sectoral extractions.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+Attribution_DistrictMatrix_India_2020-2025_CompoundJoined.csv.
+
+[5] GOVERNANCE & INTEGRITY RULES
+MANDATORY RULE: Spatial join must use compound key (ST_CODE + DT_CODE) with row-count assertion.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/03_attribution/01_build_district_attribution_matrix.py
+================================================================================

@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 03_SCRIPTS/02_PREPROCESSING
+================================================================================
+
+[1] PURPOSE & SCOPE
+Raster ingestion, quality verification, administrative clipping, anomaly computation, and zonal extraction.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Transforms raw GEE exports into harmonized, clipped, analysis-ready rasters and zonal tables.
+
+[3] INPUT PREREQUISITES & FORMATS
+Raw rasters from 01_raw_data/gee_exports/ and boundaries from 01_raw_data/boundaries/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+01_qa_qc_raster_check.py, 02_clip_resample_rasters.py, 03_compute_ch4_anomalies.py, 04_extract_zonal_timeseries.py
+
+[5] GOVERNANCE & INTEGRITY RULES
+Ensure EPSG:4326, consistent nodata (-9999.0), and 2020-2022 baseline anomaly definition.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Executed second in pipeline.
+================================================================================

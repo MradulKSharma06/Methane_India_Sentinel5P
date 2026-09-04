@@ -1,0 +1,41 @@
+================================================================================
+FOLDER DESCRIPTION: METHANE_INDIA_SENTINEL5P_RESEARCHPAPER (WORKSPACE ROOT)
+================================================================================
+
+[1] PURPOSE & SCOPE
+Root directory for the publication-grade research paper and scientific investigation:
+"Spatial-Temporal Methane Dynamics, Sectoral Attribution, and Terrain-Transport Bias
+Over India (2020-2025)" using Sentinel-5P TROPOMI satellite data, ERA5-Land reanalysis,
+NOAA GDAS1/HYSPLIT atmospheric transport modeling, and EDGAR v8.0 inventories.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Master workspace coordinating 7 core operational folders:
+- 00_docs/                    : Metadata schemas, data dictionary, reading logs, references.bib
+- 01_raw_data/                : Immutable raw downloads (GEE exports, GDAS, auxiliary, validation, boundaries)
+- 02_processed_data/          : Analysis-ready intermediate artifacts (QA-filtered, clipped, anomalies, time series)
+- 03_scripts/                 : End-to-end automation scripts (GEE export, preprocessing, attribution, statistics, HYSPLIT)
+- 04_gis_workspace/           : Configured QGIS project file (Methane_India_Master.qgs)
+- 05_outputs/                 : Final publication figures, charts, and tables (300+ DPI, vector PDF/SVG)
+- 06_thesis_and_presentation/ : Manuscript chapters (1-5 in Markdown), slide presentation outlines, final figures
+
+[3] INPUT PREREQUISITES & FORMATS
+- Python 3.10+ (Dependencies specified in 03_scripts/requirements.txt)
+- Google Earth Engine Authenticated Account
+- NOAA ARL HYSPLIT Installation (for atmospheric trajectory runs)
+- QGIS 3.28+ LTR (for cartographic visualization)
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+- Top-level README.md: Comprehensive research documentation with architecture diagrams and instructions.
+- folder_description.txt: This root ASCII summary.
+- Subdirectories 00_docs through 06_thesis_and_presentation.
+
+[5] GOVERNANCE & INTEGRITY RULES
+- HARD RULE 1: 01_raw_data/ is strictly WRITE-ONCE, READ-ONLY after creation.
+- HARD RULE 2: Everything in 05_outputs/ and 06_thesis_and_presentation/ must trace back to 03_scripts/.
+- HARD RULE 3: Spatial joins must use compound keys (ST_CODE + DT_CODE) and assert unique row counts.
+- HARD RULE 4: Quality filter (qa_value >= 0.5) must be applied inside GEE scripts prior to compositing.
+- HARD RULE 5: Coordinate Reference System is EPSG:4326 (WGS 84); nodata is consistently -9999.0.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+- Master execution pipeline detailed in README.md and 03_scripts/README.md.
+================================================================================

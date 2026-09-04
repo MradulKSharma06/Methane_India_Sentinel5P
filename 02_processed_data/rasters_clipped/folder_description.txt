@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 02_PROCESSED_DATA/RASTERS_CLIPPED
+================================================================================
+
+[1] PURPOSE & SCOPE
+Quality-filtered satellite and meteorological rasters clipped uniformly to the India boundary.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Ensures identical spatial extents, pixel alignments, and bounding boxes across all variables.
+
+[3] INPUT PREREQUISITES & FORMATS
+Rasters from quality_filtered/ and boundary shapefiles from 01_raw_data/boundaries/Country/.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+CH4_Monthly_India_YYYY-MM_Clipped.tif, NO2_Seasonal_India_YYYY-Season_Clipped.tif.
+
+[5] GOVERNANCE & INTEGRITY RULES
+Coordinate Reference System: EPSG:4326. Uniform boundary buffer: 0.05 degrees.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+03_scripts/02_preprocessing/02_clip_resample_rasters.py
+================================================================================

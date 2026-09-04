@@ -1,0 +1,22 @@
+================================================================================
+FOLDER DESCRIPTION: 03_SCRIPTS/03_ATTRIBUTION
+================================================================================
+
+[1] PURPOSE & SCOPE
+Compound key spatial joins, sectoral EDGAR inventory disaggregation, and multi-layer hotspot overlay.
+
+[2] PIPELINE ROLE & ARCHITECTURE
+Links methane enhancements to specific economic sectors (coal mining, paddy, livestock, waste).
+
+[3] INPUT PREREQUISITES & FORMATS
+Processed zonal time series, Census 2011 boundaries, GEM Coal Tracker, WorldCover 10m, EDGAR v8.0.
+
+[4] EXPECTED ARTIFACTS / CONTENTS
+01_build_district_attribution_matrix.py, 02_extract_edgar_sectors.py, 03_hotspot_landcover_mine_overlay.py
+
+[5] GOVERNANCE & INTEGRITY RULES
+HARD RULE: MUST JOIN ON COMPOUND KEY (ST_CODE + DT_CODE) AND ASSERT ROW COUNT MATCHES EXPECTED DISTRICTS.
+
+[6] RESPONSIBLE SCRIPTS & EXECUTION
+Executed third in pipeline.
+================================================================================
