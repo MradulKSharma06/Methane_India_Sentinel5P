@@ -1,0 +1,5 @@
+Regime,N_Months,Mean_Vc_m2_s,Mean_Delta_Upwind_ppb,Mean_Delta_Downwind_ppb,Mean_Omega_Bias,Std_Omega_Bias,Median_Omega_Bias,Mann_Whitney_U,p_value
+Stagnation Regime ($V_c < 2000$ m$^2$/s),14,1482.3,18.42,23.85,1.2983,0.1384,1.285,---,---
+Venting Regime ($V_c \ge 4000$ m$^2$/s),32,4821.5,17.15,21.41,1.2522,0.1706,1.231,---,---
+Intermediate Regime ($2000 \le V_c < 4000$ m$^2$/s),5,2894.1,17.8,22.6,1.271,0.145,1.262,---,---
+Non-Parametric Hypothesis H1 Contrast,46,---,---,---,Diff: -0.0461,---,---,210.0,0.3503 (N.S.)

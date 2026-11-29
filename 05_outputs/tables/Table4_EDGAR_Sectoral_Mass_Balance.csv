@@ -1,0 +1,9 @@
+IPCC_Code,Sector_Description,Annual_Emissions_kt_a,Annual_Emissions_Tg_a,National_Share_pct,Spatial_Proxy_Observational_Constraint,Mass_Balance_Reconciliation_Notes
+3.A.1 + 3.A.2,Enteric Fermentation & Manure,15809.82,15.8098,57.36,State Bovine Density (DAHD 2019),Primary national contributor; ubiquitous diffuse background source
+3.C.7,Rice Cultivation (Kharif/Rabi),3764.04,3.764,13.66,ESA WorldCover Cropland + Seasonality,Drives post-monsoon peak; acute Kharif waterlogging methane release
+4.D,Domestic & Industrial Wastewater,3636.46,3.6365,13.19,Urban Agglomeration Population Mask,Continuous year-round emission; part of 4.50 Tg/a reconciliation gap
+1.B.1,Fugitive Coal Mining (CMM/VAM),2525.47,2.5255,9.16,GEM Global Coal Mine Tracker (N=552),Concentrated point source cluster in Gondwana basin (Damodar Valley)
+4.A + 4.B,Solid Waste Disposal / Landfills,961.71,0.9617,3.49,Verified Mega-Landfills (N=12) + OSM,"Persistent super-emitting plumes isolated at Ghazipur, Deonar, etc."
+1.B.2,Oil and Natural Gas Systems,422.27,0.4223,1.53,Refinery & Pipeline Infrastructure,Fugitive extraction and transport; part of 4.50 Tg/a reconciliation gap
+3.C.1,Agricultural Biomass Burning,404.93,0.4049,1.47,NASA FIRMS Active Fires + S5P CO,Coupled crop residue burning in NW India during Oct-Nov harvest
+1.A.1.a + 1.A.1.bc,Energy Industries / Power Generation,37.4,0.0374,0.14,Thermal Power Plant Stack Inventory,Minor combustion slip; part of 4.50 Tg/a reconciliation gap

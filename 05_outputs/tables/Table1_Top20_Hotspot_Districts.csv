@@ -1,0 +1,21 @@
+Rank,District,State,Mean_XCH4_ppb,Theil_Sen_Slope_ppb_yr,CI_95_Lo,CI_95_Hi,ANOVA_F,ANOVA_p,Primary_Sectoral_Driver
+1,Khagaria,Bihar,1953.77,8.96,-10.57,32.35,9.01,0.000854,Wetland & Kharif Rice / Enteric
+2,Kolkata,West Bengal,1953.43,9.68,-6.06,26.31,9.52,0.00398,Municipal Solid Waste / Urban
+3,Dakshin Dinajpur,West Bengal,1948.27,8.5,-9.0,29.21,4.79,0.012609,Intensive Rice Cropping & Waste
+4,Diu,Daman & Diu,1946.84,9.55,-15.14,22.2,10.24,0.005927,Coastal Marine / Maritime Boundary
+5,Begusarai,Bihar,1946.64,8.67,-10.78,28.95,2.25,0.117624,Wetland & Kharif Rice / Enteric
+6,Saharsa,Bihar,1946.64,9.13,-10.44,29.57,5.91,0.005933,Wetland & Kharif Rice / Enteric
+7,Dhubri,Assam,1946.49,8.8,-7.1,32.6,8.52,0.000861,Brahmaputra Valley Rice / Wetlands
+8,Kamrup,Assam,1946.43,8.01,-11.54,29.77,18.93,6e-06,Brahmaputra Valley Rice / Wetlands
+9,Marigaon,Assam,1946.42,7.05,-14.91,24.94,11.39,0.000169,Brahmaputra Valley Rice / Wetlands
+10,Darbhanga,Bihar,1946.19,8.87,-7.26,29.53,5.54,0.006612,Wetland & Kharif Rice / Enteric
+11,Sivasagar,Assam,1946.16,9.04,-21.12,22.68,10.4,0.000245,Brahmaputra Valley Rice / Wetlands
+12,Uttar Dinajpur,West Bengal,1946.12,9.59,-3.05,26.99,4.55,0.015308,Intensive Rice Cropping & Waste
+13,Purnia,Bihar,1945.88,8.71,-5.71,27.73,4.4,0.017326,Wetland & Kharif Rice / Enteric
+14,Darrang,Assam,1945.76,7.56,-12.7,27.75,10.37,0.00025,Brahmaputra Valley Rice / Wetlands
+15,Samastipur,Bihar,1945.75,9.11,-7.06,29.13,2.69,0.075708,Wetland & Kharif Rice / Enteric
+16,Jorhat,Assam,1945.74,9.52,-10.24,30.9,10.14,0.000286,Brahmaputra Valley Rice / Wetlands
+17,Katihar,Bihar,1945.67,8.09,-7.77,28.14,4.16,0.022174,Wetland & Kharif Rice / Enteric
+18,South 24 Parganas,West Bengal,1945.53,5.71,-10.63,24.13,12.52,0.000145,Municipal Solid Waste / Urban
+19,Barpeta,Assam,1945.37,8.85,-5.91,28.01,13.09,7.2e-05,Brahmaputra Valley Rice / Wetlands
+20,Nalbari,Assam,1945.33,8.4,-14.65,30.44,14.84,2.6e-05,Brahmaputra Valley Rice / Wetlands

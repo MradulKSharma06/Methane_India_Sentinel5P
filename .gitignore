@@ -1,0 +1,22 @@
+# Exclude heavy raw & intermediate satellite data / logs / scratch / large decks
+01_raw_data/
+02_processed_data/
+04_gis_workspace/
+05_outputs/equations/
+scratch/
+__pycache__/
+*.pyc
+*.pyo
+*.qgz~
+*.qgs~
+*.gpkg-shm
+*.gpkg-wal
+*.docx
+*.pptx
+*Presentation*.pdf
+*Deck*.pdf
+06_thesis_and_presentation/slides/
+06_thesis_and_presentation/data_validation_report/
+06_thesis_and_presentation/methodology_notes/
+06_thesis_and_presentation/chapters/
+06_thesis_and_presentation/figures_final/

@@ -1,0 +1,58 @@
+# hysplit_config.yaml
+# Single source of truth for all Stage 6 HYSPLIT parameters
+
+trajectory:
+  duration_hours: 72
+  direction: backward
+  heights_m_agl: [500, 1000, 1500]
+  vertical_motion: model_vertical_velocity   # matches web-tool default used in manual test
+
+meteorology:
+  source: GDAS1
+  resolution_deg: 1.0
+  data_range: ["2020-01-01", "2025-12-31"]
+
+event_selection:
+  anomaly_threshold: P90        # top-decile anomaly days, per Stage 3 output
+  z_score_alternative: 2.0      # optional alternative/cross-check threshold
+
+receptors_narrow:
+  - name: Jharia
+    lat: 23.7500
+    lon: 86.4200
+    role: upwind_coal_source
+    type: coalfield_cluster
+  - name: Patna
+    lat: 25.5941
+    lon: 85.1376
+    role: downwind_agriculture
+    type: urban_agricultural_basin
+  - name: Ludhiana
+    lat: 30.9010
+    lon: 75.8573
+    role: downwind_agriculture_nw
+    type: intensive_rice_wheat_belt
+
+receptors_broad:
+  source: stage3_hotspot_centroids   # derived programmatically from Stage 3 hotspots
+  min_significance: fdr_p_lt_0.05
+  min_magnitude_sigma: 2.0
+  cluster_distance_km: 10.0
+
+pscf_cwt:
+  grid_resolution_deg: 0.25
+  concentration_percentile_threshold: 75
+  weighting_function:              # four-tier small-sample correction (Polissar-style)
+    - {condition: "n > 3*n_avg",         weight: 1.00}
+    - {condition: "1.5*n_avg < n <= 3*n_avg", weight: 0.70}
+    - {condition: "0.5*n_avg < n <= 1.5*n_avg", weight: 0.42}
+    - {condition: "n <= 0.5*n_avg",      weight: 0.05}
+
+ventilation_coefficient:
+  stagnation_threshold_m2_s: 2000    # IMD/CPCB AQEWS (Goyal & Rao, 2007)
+  venting_threshold_m2_s: 4000       # IMD/CPCB AQEWS (Goyal & Rao, 2007)
+  citation: "India Meteorological Department (IMD) / Central Pollution Control Board (CPCB) AQEWS (Goyal & Rao, 2007)"
+
+output:
+  crs: EPSG:4326
+  mirror_to_secondary: false
