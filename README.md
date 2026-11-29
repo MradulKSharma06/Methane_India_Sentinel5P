@@ -21,7 +21,8 @@
 | Subsystem / Layer | Scope | Status | Repository Location |
 |:---|:---:|:---:|:---|
 | **S5P $XCH_4, NO_2, CO$ & ERA5-Land** | 2020–2025 (72 Months) | 🟢 Completed | Scripts in `03_scripts/01_gee_export/` |
-| **Data Validation & QA/QC Audits** | 8 Automated Scripts | 🟢 Completed | `03_scripts/00_data_validation/` |
+| **Data Validation & QA/QC Audits** | 8 Scripts + 7 Reports | 🟢 Completed | [`03_scripts/00_data_validation/`](03_scripts/00_data_validation/) & [`data_validation_report/`](06_thesis_and_presentation/data_validation_report/00_overview_and_summary_table.md) |
+| **Data Dictionary & Methodology** | Full Specs & Notes | 🟢 Completed | [`00_docs/`](00_docs/data_dictionary.md) & [`methodology_notes/`](06_thesis_and_presentation/methodology_notes/) |
 | **GWR & Sectoral Attribution** | District & EDGAR v8.0 | 🟢 Completed | `03_scripts/03_attribution/` |
 | **HYSPLIT Trajectory Clustering** | 351 Runs + Jharia Test | 🟢 Completed | `03_scripts/05_hysplit/` |
 | **25 GIS Maps & 10 Analytical Charts** | Publication 300+ DPI | 🟢 Completed | `05_outputs/` |

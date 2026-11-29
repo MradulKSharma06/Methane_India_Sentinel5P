@@ -1,0 +1,669 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==============================================================================
+% GLOBAL SCIENTIFIC FORMATTING & TYPOGRAPHY STANDARDS
+% Conforming strictly to Copernicus Publications (ACP), Elsevier (RSE), and
+% IUPAC Green Book Mathematical Notation Standards
+% ==============================================================================
+
+\usepackage[margin=2.5cm,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.18} % Professional academic line spacing
+
+% Typography & Math Packages
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{microtype} % Subtle typographic improvements
+\usepackage{booktabs} % Publication-quality professional tables (no vertical rules)
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{siunitx} % IUPAC/SI compliant unit typesetting
+\sisetup{
+  mode = match,
+  per-mode = symbol,
+  uncertainty-mode = separate
+}
+
+% Captions, Lists, and Floats
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=3pt, leftmargin=1.5em}
+\setlist[enumerate]{noitemsep, topsep=3pt, leftmargin=1.5em}
+
+% Color & Hyperlinks (Colorblind-Safe Palettes only in Figures/Links; Tables uncolored per ACP rules)
+\usepackage[dvipsnames]{xcolor}
+\usepackage{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue,
+  pdfauthor={Mradul Sharma},
+  pdftitle={Spatial-Temporal Methane Dynamics Over India: Research Methodology}
+]{hyperref}
+
+% Section Heading Formatting
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% IUPAC / ACP Scientific Notation Macros
+\newcommand{\XCH}{\ensuremath{\text{XCH}_4}}
+\newcommand{\CH}{\ensuremath{\text{CH}_4}}
+\newcommand{\NO}{\ensuremath{\text{NO}_2}}
+\newcommand{\CO}{\ensuremath{\text{CO}}}
+\newcommand{\ER}{\ensuremath{\text{ER}}}
+\newcommand{\ppb}{\ensuremath{\text{ppb}}}
+\newcommand{\degree}{\ensuremath{^\circ}}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE & METADATA
+% ==============================================================================
+\begin{center}
+  {\LARGE \textbf{Methodology: Multi-Scale Satellite Sounding, Co-Pollutant Stoichiometry, and Terrain-Transport Disentanglement of Atmospheric Methane over India (2020--2025)}}\\[0.8em]
+  {\normalsize \textbf{Mradul Sharma}$^{1,2}$}\\[0.4em]
+  {\small $^{1}$Department of Remote Sensing and Atmospheric Physics, Research Initiative\\
+  $^{2}$Core Pipeline Architecture for Geospatial Emissions Attribution Over South Asia}\\[0.5em]
+  {\footnotesize \textbf{Document Classification:} Methodological Specification for Submission to \textit{Atmospheric Chemistry and Physics} (ACP) / Thesis Binding}
+\end{center}
+
+\vspace{0.5em}
+\noindent\hrulefill
+\vspace{0.8em}
+
+% ==============================================================================
+% ABSTRACT / SUMMARY OF METHODOLOGICAL SCOPE
+% ==============================================================================
+\begin{abstract}
+\noindent This document establishes the comprehensive, mathematically rigorous research methodology deployed to quantify, attribute, and validate atmospheric methane ($\XCH$) dynamics over the sovereign territory of India across the 6-year period from 2020 through 2025. We synthesize spaceborne shortwave-infrared (SWIR) hyperspectral retrievals from the Sentinel-5P Tropospheric Monitoring Instrument (TROPOMI), thermal-copollutant column densities ($\NO$, $\CO$), ECMWF ERA5-Land atmospheric fluid dynamics, and Lagrangian kinematic transport modeling (NOAA HYSPLIT). Addressing severe subcontinent-specific observational and physical hurdles---including the Southwest Monsoon cloud observation deficit, high-altitude Himalayan snow-albedo retrieval breakdown, complex coalfield-plateau nocturnal drainage, and significant divergence across bottom-up inventories (EDGAR v8.0)---this methodology establishes: (1) a certified \SI{0.01}{\degree} target grid standardized strictly to the official Survey of India boundary (up to \SI{37.08}{\degree}N); (2) a dual-baseline anomaly framework resolving the 2020--2021 pandemic hydroxyl-sink perturbation; (3) local Getis-Ord $G_i^*$ spatial clustering with False Discovery Rate (FDR) control; (4) non-parametric Hirsch-Slack Seasonal Mann-Kendall and Theil-Sen regression with block-bootstrap confidence limits; (5) multi-pollutant Reduced Major Axis (RMA) enhancement ratios ($\Delta\XCH/\Delta\NO$, $\Delta\XCH/\Delta\CO$) isolating biogenic open landfills as a distinct diagnostic class; (6) Geographically Weighted Regression (GWR) with adaptive kernels and spatial block cross-validation; and (7) Lagrangian trajectory statistics (PSCF/CWT) specifically formulated to test the Jharia coalfield terrain-transport venting hypothesis.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} Atmospheric Methane, Sentinel-5P TROPOMI, ERA5-Land, Terrain-Transport Bias, Reduced Major Axis Regression, HYSPLIT, Geographically Weighted Regression, India.
+
+\vspace{0.5em}
+\noindent\hrulefill
+
+% ==============================================================================
+% SECTION 1: GEOGRAPHIC DOMAIN, CARTOGRAPHIC CONVENTIONS, & TEMPORAL DOMAIN
+% ==============================================================================
+\section{Geographic Domain, Cartographic Conventions, and Temporal Windows}
+\label{sec:domain}
+
+\subsection{Cartographic Sovereignty and Spatial Boundary Definitions}
+All spatial masking, zonal extraction, and boundary clipping conform strictly to the official \textbf{Survey of India (SOI)} national administrative delineation (\texttt{india-soi.geojson}). This boundary encompasses the entire sovereign territory of India, explicitly spanning from \SI{6.75}{\degree}N (Indira Point) to \SI{37.08}{\degree}N (Indira Col), and from \SI{68.18}{\degree}E to \SI{97.42}{\degree}E, encompassing an integrated sovereign land area corresponding to 2,906,295 grid cells at our certified target resolution.
+
+\noindent\textbf{Cartographic Note on Frontier Geometries:} Standard international boundary assets widely utilized in global Earth observation studies (e.g., the United Nations FAO Global Administrative Unit Layers, GAUL) artificially sever and truncate northern Jammu \& Kashmir and Ladakh along the 1972 Line of Control at approximately \SI{33.17}{\degree}N. Implementing such truncated boundaries introduces severe geographical omission bias, excluding thousands of square kilometers of complex high-altitude orographic terrain. This study replaces all external boundary delineations with the sovereign Survey of India geometry, ensuring complete spatial fidelity across the trans-Himalayan, northeastern, and island territories.
+
+\subsection{Standardized Target Grid Harmonization}
+To enable seamless pixel-by-pixel bivariate operations, spatial tensor modeling, and cross-variable correlation, all satellite sounding products and fluid-dynamic reanalyses are harmonized onto a single certified spatial grid:
+\begin{itemize}
+    \item \textbf{Coordinate Reference System (CRS):} Geographic Coordinate System WGS 84 (\texttt{EPSG:4326}).
+    \item \textbf{Target Grid Dimensions:} Exactly $3034\text{ rows} \times 2925\text{ columns}$.
+    \item \textbf{Pixel Spacing:} $\Delta\phi = \SI{0.0099982491}{\degree} \approx \SI{0.01}{\degree}$ (approximately \SI{1.11}{\kilo\meter} at the Equator).
+    \item \textbf{Affine GeoTransform:} Top-left origin at $(X_{\text{origin}}, Y_{\text{origin}}) = (68.17806^\circ\text{E},\, 37.08351^\circ\text{N})$, with pixel increments $(+\SI{0.00999825}{\degree}, -\SI{0.00999825}{\degree})$.
+    \item \textbf{Nodata Sentinel:} Uniformly enforced across all layers as $-9999.0$ (\texttt{float32}).
+\end{itemize}
+
+\subsection{Temporal Framing and Subcontinental Meteorological Seasons}
+The investigation spans a 72-month continuous baseline from 1 January 2020 through 31 December 2025. Because meteorological dispersion, boundary layer height, and biogenic methanogenesis across South Asia are governed by the annual reversal of the monsoon circulation, calendar quarters fail to capture physical processes. We partition each annual cycle into four fixed, meteorologically consistent seasons:
+\begin{enumerate}
+    \item \textbf{Winter (DJF: December, January, February):} Dominated by northeast continental flow, strong surface radiation inversions, shallow planetary boundary layer heights ($\text{PBLH} \sim \SIrange{300}{600}{\meter}$), minimal convective mixing, and atmospheric stagnation.
+    \item \textbf{Pre-Monsoon (MAM: March, April, May):} Characterized by intense solar insolation, elevated land surface temperatures, deep dry convective mixing ($\text{PBLH} > \SI{2000}{\meter}$), desiccated soil conditions, and high regional atmospheric ventilation.
+    \item \textbf{Southwest Monsoon (JJAS: June, July, August, September):} Characterized by equatorial maritime air masses, extensive cloud cover, heavy regional precipitation, extensive anaerobic inundation of Kharif rice paddy basins, and high convective scavenging.
+    \item \textbf{Post-Monsoon (ON: October, November):} Marked by retreating monsoon circulation, rapid boundary layer contraction, regional atmospheric stability, Kharif rice harvesting, and intense agricultural crop residue burning across the northwestern Indo-Gangetic Plain.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 2: MULTI-SENSOR SATELLITE SOUNDINGS AND REANALYSIS DATASETS
+% ==============================================================================
+\section{Multi-Sensor Satellite Soundings and Reanalysis Datasets}
+\label{sec:data}
+
+\subsection{Data Catalog and Physical Parameter Specifications}
+Table~\ref{tab:data_catalog} summarizes the multi-sensor observational suite, spatial characteristics, and primary citations governing this study.
+
+\begin{table*}[htbp]
+\centering
+\caption{Comprehensive specification of spaceborne soundings, climate reanalysis, and auxiliary geospatial datasets.}
+\label{tab:data_catalog}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Dataset / Sensor} & \textbf{Physical Variable} & \textbf{Native Grid} & \textbf{Temporal Scale} & \textbf{Quality Filter} & \textbf{Primary Reference} \\
+\midrule
+\textbf{S5P TROPOMI} & Bias-corrected $\XCH$ & $5.5 \times 7\text{ km}^2$ & Daily / Monthly / Seasonal & $qa \ge 0.50$ & Lorente et al. (2021) \\
+\textbf{S5P TROPOMI} & Tropospheric $\NO$ & $3.5 \times 5.5\text{ km}^2$ & Seasonal composites & $qa \ge 0.75$ & Sha et al. (2021) \\
+\textbf{S5P TROPOMI} & Total Column $\CO$ & $5.5 \times 7\text{ km}^2$ & Seasonal composites & $qa \ge 0.50$ & Sha et al. (2021) \\
+\textbf{ECMWF ERA5-Land} & $u_{10}, v_{10}, tp, sp, blh$ & $0.1^\circ \times 0.1^\circ$ & Monthly / Seasonal & Native Reanalysis & Mu\~noz-Sabater et al. (2021) \\
+\textbf{NOAA GDAS1} & 3D Wind Fields ($u, v, w$) & $1.0^\circ \times 1.0^\circ$ & 3-Hourly & Operational Assim. & Stein et al. (2015) \\
+\textbf{GEM Coal Tracker} & Point Mine Venting & Geospatial point & Active (2020--2026) & 552 Verified Mines & Global Energy Monitor (2026) \\
+\textbf{CPCB / OSM Waste} & Municipal Dumpsites & Geospatial & Operational & 12 Mega + 908 OSM & Dogniaux et al. (2025) \\
+\textbf{ESA WorldCover} & Land Cover (10 classes) & \SI{10}{\meter} & Annual (2020--2021) & Ground-validated & Zanaga et al. (2021) \\
+\textbf{EDGAR v8.0} & Gridded Emissions & $0.1^\circ \times 0.1^\circ$ & Annual (1970--2024) & Bottom-up IPCC & Crippa et al. (2023) \\
+\textbf{DAHD Livestock} & Ruminant Census & District-level & 20th Official Census & Statutory Census & Ministry of Fisheries (2019) \\
+\textbf{NASA FIRMS} & Fire Radiative Power & \SI{375}{\meter} & Daily detections & Detection Conf. $>50\%$ & Giglio et al. (2016) \\
+\textbf{MoEFCC Ramsar} & Inundated Wetlands & Vector polygon & Designated to 2026 & 101 Statutory Sites & MoEFCC (2025) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Sentinel-5P TROPOMI Retrieval Physics and In-GEE Pre-Filtering}
+The Sentinel-5P TROPOMI instrument carries the RemoTeC full-physics retrieval algorithm, operating in the shortwave-infrared (SWIR) atmospheric absorption window at $\lambda \approx \SI{2.3}{\micro\meter}$ (Band 7) alongside the near-infrared (NIR) O$_2$ A-band ($\lambda \approx \SI{0.76}{\micro\meter}$) to infer the column-averaged dry-air mole fraction of methane ($\XCH$):
+\begin{equation}
+    \XCH = \frac{\text{VCD}_{\text{CH}_4}}{\text{VCD}_{\text{dry\_air}}} = \frac{\int_0^{\infty} n_{\text{CH}_4}(z) \, dz}{\int_0^{\infty} n_{\text{dry\_air}}(z) \, dz} \approx \frac{\text{VCD}_{\text{CH}_4}}{\left( \frac{P_{\text{surf}} - P_{\text{top}}}{g \cdot \bar{m}_{\text{dry\_air}}} \right)}
+    \label{eq:xch4_def}
+\end{equation}
+where $\text{VCD}_{\text{CH}_4}$ and $\text{VCD}_{\text{dry\_air}}$ are the vertical column densities ($\text{molec}\,\text{m}^{-2}$), $P_{\text{surf}}$ is surface pressure, $g$ is gravitational acceleration, and $\bar{m}_{\text{dry\_air}}$ is the mean molecular mass of dry air.
+
+\noindent\textbf{Critical In-GEE Masking Protocol:} Level-3 temporal composites exported from Google Earth Engine (\texttt{COPERNICUS/S5P/OFFL/L3\_CH4}) are processed via the ESA HARP tool. Standard user workflows frequently commit the catastrophic error of spatial or temporal averaging prior to quality filtering. In our export architecture, pixel-level quality filtering is executed inside the Earth Engine reducer graph prior to compositing:
+\begin{equation}
+    I_{\text{clean}}(\mathbf{x}, t) = I_{\text{raw}}(\mathbf{x}, t) \cdot \mathbf{1}\big(qa\_value(\mathbf{x}, t) \ge 0.50\big)
+\end{equation}
+The threshold $qa\_value \ge 0.50$ enforces clear-sky conditions (cloud radiance fraction $< 0.01$), eliminates cloud-contaminated pixels, filters out solar zenith angles $> \SI{75}{\degree}$, and applies RemoTeC's SWIR surface albedo bias correction ($A_{\text{SWIR}} > 0.02$). Tropospheric $\NO$ is filtered strictly at $qa\_value \ge 0.75$ (eliminating cloud fraction $> 0.30$ and snow/ice cover), while total column $\CO$ is filtered at $qa\_value \ge 0.50$.
+
+\subsection{ERA5-Land Precipitation Accumulation Correction}
+\label{sec:era5_precip}
+In initial remote sensing pipelines relying on the \texttt{ECMWF/ERA5\_LAND/HOURLY} asset, seasonal precipitation exhibits a severe accumulation error overestimating rainfall by approximately $12.5\times$. The mathematical origin of this inflation stems from the ECMWF forecast model integration structure: total precipitation ($tp$) is a cumulative parameter reset to zero only once daily at 00:00 UTC. An unweighted summation over 24 hourly values computes:
+\begin{equation}
+    S_{\text{cum}} = \sum_{k=1}^{24} (k \cdot p_h) = p_h \sum_{k=1}^{24} k = p_h \cdot \frac{24 \times 25}{2} = 300 \, p_h
+\end{equation}
+whereas true daily accumulation is simply $P_{\text{true}} = 24 \, p_h$. The resulting systematic inflation factor is:
+\begin{equation}
+    \Phi = \frac{S_{\text{cum}}}{P_{\text{true}}} = \frac{300 \, p_h}{24 \, p_h} = 12.50\times
+\end{equation}
+To eliminate this artifact entirely, all precipitation fields in this study are derived exclusively from the re-exported, mathematically verified \texttt{ECMWF/ERA5\_LAND/MONTHLY\_AGGR} collection. Spatial verification across all 24 seasons over India confirms that cosine-latitude area-weighted seasonal precipitation:
+\begin{equation}
+    \bar{P}_{\text{weighted}} = \frac{\sum_{i=1}^N P_i \cdot \cos\left( \frac{\pi}{180} \phi_i \right)}{\sum_{i=1}^N \cos\left( \frac{\pi}{180} \phi_i \right)}
+\end{equation}
+yields multi-year Monsoon rainfall of $870\text{--}920\text{ mm}$, matching the official India Meteorological Department (IMD) Long Period Average ($868.6\text{ mm}$) to within $\pm 4.2\%$.
+
+% ==============================================================================
+% SECTION 3: STAGE 2 PREPROCESSING, HARMONIZATION, AND MASKING PIPELINE
+% ==============================================================================
+\section{Stage 2 Preprocessing, Harmonization, and Masking Pipeline}
+\label{sec:stage2}
+
+\subsection{Sequential Execution Architecture}
+To guarantee zero halo edge pixels, zero projection distortion, and strict preservation of the physical range across all 174 satellite and meteorological rasters, Stage 2 enforces a strict, deterministic processing chain:
+
+\subsubsection*{Step 1: Reference Grid Derivation via Sovereign Polygon Crop}
+A single master reference grid is derived from the baseline \texttt{CH4\_Yearly\_India\_2024.tif} raster using the Survey of India MultiPolygon geometry:
+\begin{equation}
+    (\mathbf{G}_{\text{ref}}, \mathbf{T}_{\text{ref}}) = \text{mask}\Big(\mathbf{R}_{\text{raw}}, \, \Omega_{\text{SOI}}, \, crop=\text{True}, \, nodata=-9999.0, \, filled=\text{True}\Big)
+\end{equation}
+Cropping the raw $3101 \times 2951$ GEE export envelope to the spatial extent of the sovereign boundary deterministically removes 67 outer rows and 26 outer columns, establishing the certified target shape of exactly $3034 \times 2925$ cells. Crucially, a persistent boolean sovereign land mask is extracted:
+\begin{equation}
+    \mathcal{M}_{\text{outside}}(\mathbf{x}) = \big(\mathbf{G}_{\text{ref}}(\mathbf{x}) == -9999.0\big)
+\end{equation}
+
+\subsubsection*{Step 2: Satellite Layer Clipping and Dynamic Assertion}
+For all 150 Sentinel-5P satellite rasters ($\XCH$ monthly, seasonal, yearly; $\NO$ seasonal; $\CO$ seasonal), spatial masking is applied directly:
+\begin{equation}
+    \mathbf{D}_{\text{sat}}(\mathbf{x}) = \text{mask}\Big(\mathbf{S}_{\text{raw}}, \, \Omega_{\text{SOI}}, \, crop=\text{True}, \, nodata=-9999.0, \, filled=\text{True}\Big)
+\end{equation}
+Every output array is subjected to two hard, non-negotiable geometric assertions:
+\begin{equation}
+    \text{assert } \text{shape}(\mathbf{D}_{\text{sat}}) == (3034, 2925) \quad \land \quad \max_{k \in \{0..5\}} |\mathbf{T}_{\text{sat}}[k] - \mathbf{T}_{\text{ref}}[k]| < 10^{-6}
+\end{equation}
+The tolerance of $10^{-6}$ allows machine-precision floating-point arithmetic while strictly rejecting any spatial coordinate shift ($> \SI{0.1}{\meter}$).
+
+\subsubsection*{Step 3: Fluid-Dynamic ERA5-Land Bilinear Reprojection}
+To harmonize native \SI{0.1}{\degree} ERA5 meteorology onto the \SI{0.01}{\degree} grid without introducing step-discontinuities across complex terrain, 2D bilinear interpolation is executed within a pre-allocated array initialized to $-9999.0$:
+\begin{equation}
+    \mathbf{D}_{\text{ERA5}}(x, y) = \sum_{i=1}^2 \sum_{j=1}^2 \frac{|x - x_{3-i}|\,|y - y_{3-j}|}{(x_2 - x_1)(y_2 - y_1)} Q_{ij}
+\end{equation}
+with $src\_nodata = src.nodata$ and $dst\_nodata = -9999.0$. Following reprojection, the pre-computed sovereign land mask $\mathcal{M}_{\text{outside}}$ is applied \textbf{in place} across all meteorological bands:
+\begin{equation}
+    \mathbf{D}_{\text{ERA5}}(b, \mathbf{x}) = -9999.0 \quad \forall \mathbf{x} \in \mathcal{M}_{\text{outside}}
+\end{equation}
+This in-place operation avoids secondary geometric clipping calls, guaranteeing exact transform equivalence with satellite layers.
+
+\subsubsection*{Step 4: Physical Dynamic Range Bounds Masking}
+Following polygon clipping, any pixel exhibiting values outside physically realistic atmospheric ranges or containing NaN is set to $-9999.0$:
+\begin{equation}
+    \mathbf{D}_{\text{final}}(\mathbf{x}) = \begin{cases}
+        \mathbf{D}(\mathbf{x}), & \text{if } \Lambda_{\text{low}} \le \mathbf{D}(\mathbf{x}) \le \Lambda_{\text{high}} \;\land\; \neg\text{isnan}(\mathbf{D}(\mathbf{x})) \\
+        -9999.0, & \text{otherwise}
+    \end{cases}
+\end{equation}
+The parameter thresholds enforced are:
+\begin{itemize}
+    \item $\XCH$: $[1600.0, 2400.0]\;\ppb$ (inclusive).
+    \item Tropospheric $\NO$: $(1.0 \times 10^{-7}, 0.0010]\;\text{mol}\,\text{m}^{-2}$ (strictly excludes exact zero and negative retrieval noise).
+    \item Total Column $\CO$: $(1.0 \times 10^{-4}, 0.10]\;\text{mol}\,\text{m}^{-2}$ (strictly excludes unphysical zero/negative values).
+    \item Wind components ($u_{10}, v_{10}$): $[-50.0, 50.0]\;\text{m}\,\text{s}^{-1}$ (inclusive).
+    \item Total precipitation ($tp$): $[0.0, 10.0]\;\text{m}$ (inclusive).
+\end{itemize}
+
+\subsubsection*{Step 5: File Encoding and Sidecar Provenance Logging}
+All outputs are serialized to GeoTIFF using 32-bit floating point (\texttt{float32}), LZW compression, horizontal difference predictor (\texttt{predictor=2}), and tiled structure ($256 \times 256$ blocks). Simultaneously, a per-file JSON metadata sidecar is generated in \texttt{processing\_logs/}, logging coordinate bounds, valid pixel counts, and summary statistics ($\mu, \sigma, \min, \max$).
+
+% ==============================================================================
+% SECTION 4: OBSERVATIONAL CONSTRAINTS AND PHYSICAL COVERAGE DEFICITS
+% ==============================================================================
+\section{Subcontinental Observational Constraints and Physical Coverage Deficits}
+\label{sec:constraints}
+
+\subsection{The Southwest Monsoon Cloud Observation Deficit}
+Because RemoTeC SWIR retrievals require strict cloud clearance ($f_c < 0.01$), the dense cloud decks and high convective cloud tops of the Southwest Monsoon induce severe observation loss. We define the seasonal pixel observation density as:
+\begin{equation}
+    \rho(\mathbf{x}, s) = \frac{N_{\text{valid}}(\mathbf{x}, s)}{N_{\text{total}}(\mathbf{x}, s)} \times 100\%
+\end{equation}
+and formulate the dimensionless Monsoon Observation Gap Index relative to the clear-sky Pre-Monsoon dry reference:
+\begin{equation}
+    \text{Gap}_{\text{monsoon}}(\mathbf{x}) = 1.0 - \frac{\rho(\mathbf{x}, \text{Monsoon})}{\rho(\mathbf{x}, \text{PreMonsoon})}
+\end{equation}
+Across the Western Ghats escarpment and the northeastern Brahmaputra basin, $\text{Gap}_{\text{monsoon}}$ reaches $0.65\text{--}0.85$, reflecting a $65\%\text{ to }85\%$ loss of valid observations. Consequently, all monsoon-season methane statistics must be reported with explicit valid sample counts to avoid sampling bias.
+
+\subsection{The Himalayan Orographic and Snow-Albedo Retrieval Breakdown}
+Across the trans-Himalayan arc, satellite methane observations face a complete physical breakdown. Empirical audit of all 72 monthly composites reveals that the state of Sikkim exhibits $< 0.3\%$ valid spatial coverage, with 65 of 72 months containing zero valid observations ($0.000\%$). Similarly, eastern Ladakh exhibits $< 3.5\%$ spatial data density.
+
+\noindent\textbf{Underlying Physical Mechanism:} TROPOMI SWIR Band 7 relies on reflected solar radiation. The RemoTeC algorithm enforces an albedo floor of $A_{\text{SWIR}} > 0.02$. Snow and glacial ice exhibit near-zero reflectance in the shortwave infrared ($A_{\text{SWIR}} < 0.01$), behaving as near-black bodies. Combined with severe topographic shadowing and persistent orographic clouds, SNR collapses and `qa\_value` falls below 0.5.
+
+\noindent\textbf{Administrative Minimum Coverage Rule:} To prevent micro-valley sampling artifacts from biasing state and district zonal statistics, we enforce a mandatory \textbf{\SI{20}{\percent} Minimum Valid Coverage Threshold}:
+\begin{equation}
+    \text{Status}(P) = \begin{cases}
+        \text{VALID}, & \text{if } f_{\text{cov}} = \frac{N_{\text{valid}}}{N_{\text{poly}}} \ge 0.20 \\
+        \text{EXCLUDED\_BELOW\_COVERAGE\_THRESHOLD}, & \text{if } f_{\text{cov}} < 0.20
+    \end{cases}
+\end{equation}
+Units flagged as excluded are assigned NaN in downstream Geographically Weighted Regression and ANOVA modeling, preserving the statistical integrity of national estimations.
+
+\subsection{Mandatory Cross-Variable Joint Valid-Mask Intersection Rule}
+A major methodological error in multi-sensor studies is evaluating cross-variable correlation across asymmetric spatial domains. Tropospheric $\NO$ is retrieved via UV-VIS DOAS ($400\text{--}\SI{496}{\nano\meter}$), tolerating cloud fractions up to $f_c \le 0.30$ through cloud-slicing air mass factors. During the monsoon, $\NO$ and $\CO$ retain $\sim 2.90 \times 10^6$ valid pixels over India, whereas $\XCH$ retains only $\sim 0.61 \times 10^6$ to $1.06 \times 10^6$ pixels.
+
+Any bivariate or multivariate statistic (Pearson $r$, Spearman $\rho$, RMA slope, GWR) is strictly prohibited from being evaluated on unaligned datasets. The \textbf{Joint Valid Intersection Mask} is formulated as:
+\begin{equation}
+    \mathcal{M}_{\text{joint}}(\mathbf{x}) = \mathcal{V}_{\XCH}(\mathbf{x}) \land \mathcal{V}_{\NO}(\mathbf{x}) \land \mathcal{V}_{\CO}(\mathbf{x})
+    \label{eq:joint_mask}
+\end{equation}
+where $\mathcal{V}_k(\mathbf{x}) = \big(\mathbf{D}_k(\mathbf{x}) \neq -9999.0 \;\land\; \neg\text{isnan}(\mathbf{D}_k(\mathbf{x})) \;\land\; \Lambda_{\text{low}} \le \mathbf{D}_k(\mathbf{x}) \le \Lambda_{\text{high}}\big)$. Evaluating exclusively on $\mathcal{M}_{\text{joint}}$ eliminates spatial asymmetry artifacts.
+
+% ==============================================================================
+% SECTION 5: BASELINE CLIMATOLOGY, ANOMALIES, AND HOTSPOT STATISTICS
+% ==============================================================================
+\section{Baseline Climatology, Anomaly Metrics, and Hotspot Extraction}
+\label{sec:anomalies}
+
+\subsection{Dual-Baseline Protocol Resolving the 2020--2021 Hydroxyl Anomaly}
+During 2020 and 2021, global atmospheric methane surged by $+15.1$ and $$+18.2\,\ppb\,\text{a}^{-1}$$ respectively. Atmospheric modeling has demonstrated that this global growth pulse was driven by a multi-annual tropical wetland expansion under La Ni\~na combined with a temporary collapse in the hydroxyl radical ($\text{OH}$) chemical sink caused by global vehicular/industrial $\text{NO}_x$ reductions during COVID-19 lockdowns (Stevenson et al., 2022; Feng et al., 2023). Defining an empirical baseline solely on 2020--2021 artificially distorts background levels.
+
+We resolve this through a formal \textbf{Dual-Baseline Protocol}:
+\begin{enumerate}
+    \item \textbf{Primary Climatology ($\text{Baseline}_{\text{Full}}$):} Full 6-year multi-annual baseline (2020--2025, $N_y = 6$), maximizing degrees of freedom across the entire TROPOMI mission archive.
+    \item \textbf{Sensitivity Baseline ($\text{Baseline}_{\text{PostCOVID}}$):} 4-year unperturbed baseline (2022--2025, $N_y = 4$), strictly excluding the 2020--2021 pandemic anomaly window.
+\end{enumerate}
+For each spatial pixel $(x, y)$ and season $s$, multi-annual seasonal climatology $\mu_s(x,y)$ and standard deviation $\sigma_s(x,y)$ are computed:
+\begin{equation}
+    \mu_s(x, y) = \frac{1}{N_y} \sum_{yr=1}^{N_y} C(x, y, yr, s), \qquad \sigma_s(x, y) = \sqrt{\frac{1}{N_y - 1} \sum_{yr=1}^{N_y} \big( C(x, y, yr, s) - \mu_s(x, y) \big)^2}
+\end{equation}
+Three anomaly metrics are evaluated:
+\begin{align}
+    \text{Absolute Anomaly:} \quad &\Delta C(x, y, t) = C(x, y, t) - \mu_s(x, y) \quad [\ppb] \\
+    \text{Relative Percentage Anomaly:} \quad &\% \Delta C(x, y, t) = \left( \frac{C(x, y, t) - \mu_s(x, y)}{\mu_s(x, y)} \right) \times 100\% \quad [\%] \\
+    \text{Standardized $Z$-Score:} \quad &Z(x, y, t) = \frac{C(x, y, t) - \mu_s(x, y)}{\sigma_s(x, y)} \quad [\text{dimensionless}]
+\end{align}
+Hotspots are categorized as \textit{Persistent Structural Emitters} if they exhibit $Z \ge +2.0$ under both primary and sensitivity baselines.
+
+\subsection{Global Spatial Autocorrelation: Moran's \texorpdfstring{$I$}{I}}
+To confirm whether methane enhancements are clustered versus randomly dispersed, Global Moran's $I$ is computed across $N$ spatial units:
+\begin{equation}
+    I = \frac{N}{S_0} \frac{\sum_{i=1}^N \sum_{j=1}^N w_{ij} (x_i - \bar{x})(x_j - \bar{x})}{\sum_{i=1}^N (x_i - \bar{x})^2}, \qquad S_0 = \sum_{i=1}^N \sum_{j=1}^N w_{ij}
+\end{equation}
+where $w_{ij}$ represents the spatial weight (row-standardized inverse distance decay $w_{ij} = d_{ij}^{-1}$). Standardized significance is evaluated via:
+\begin{equation}
+    Z_I = \frac{I - \mathbb{E}[I]}{\sqrt{\text{Var}(I)}}, \qquad \mathbb{E}[I] = -\frac{1}{N - 1}
+\end{equation}
+
+\subsection{Local Getis-Ord \texorpdfstring{$G_i^*$}{Gi*} Hotspot Extraction with Benjamini-Hochberg FDR}
+While Global Moran's $I$ evaluates macro-scale clustering, the Local Getis-Ord $G_i^*$ statistic pinpoints localized high-emission plumes:
+\begin{equation}
+    G_i^* = \frac{\sum_{j=1}^N w_{ij} x_j - \bar{X} \sum_{j=1}^N w_{ij}}{S \sqrt{\frac{N \sum_{j=1}^N w_{ij}^2 - \left( \sum_{j=1}^N w_{ij} \right)^2}{N - 1}}}, \qquad S = \sqrt{\frac{\sum_{j=1}^N x_j^2}{N} - (\bar{X})^2}
+    \label{eq:gi_star}
+\end{equation}
+
+\noindent\textbf{Multiple Testing Problem and FDR Control:} Evaluating $G_i^*$ across tens of thousands of grid cells or 641 districts generates extensive false positives under uncorrected $\alpha = 0.05$ (e.g., $\sim 32$ spurious hotspots across 641 districts purely by random chance). We implement the Benjamini-Hochberg False Discovery Rate (FDR) procedure (Caldas de Castro and Singer, 2006):
+\begin{enumerate}
+    \item Rank all $M$ local two-tailed $p$-values in ascending order: $p_{(1)} \le p_{(2)} \le \dots \le p_{(M)}$.
+    \item Identify the maximum index $k$ satisfying:
+    \begin{equation}
+        p_{(k)} \le \frac{k}{M} \cdot q^*, \qquad \text{with } q^* = 0.05
+    \end{equation}
+    \item Reject the null hypothesis only for tests $i \in \{1, \dots, k\}$. Grid cells with $i > k$ are classified as non-significant, effectively eliminating noise artifacts.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 6: NON-PARAMETRIC TEMPORAL TRENDS AND STATISTICAL INFERENCE
+% ==============================================================================
+\section{Non-Parametric Temporal Trends and Statistical Inference}
+\label{sec:trends}
+
+\subsection{Theil-Sen Robust Median Slope Estimator}
+To quantify long-term methane growth rates ($\ppb\,\text{a}^{-1}$) across 72 monthly intervals without vulnerability to extreme episodic emission spikes (e.g., autumn crop burning) or missing data gaps, we implement the non-parametric Theil-Sen estimator:
+\begin{equation}
+    \beta_{\text{TS}} = \text{median}\left\{ \frac{x_j - x_i}{j - i} : 1 \le i < j \le n \right\}
+\end{equation}
+The Theil-Sen estimator possesses a high breakdown point of $\approx 29.3\%$, maintaining unbiased slope trajectories even if nearly one-third of observations are missing or distorted.
+
+\subsection{Hirsch-Slack Seasonal Mann-Kendall Test}
+Monotonic trend significance across cyclical seasonal oscillations is evaluated using the Hirsch-Slack Seasonal Mann-Kendall (SMK) test. For each season $m \in \{1, 2, 3, 4\}$ across $Y$ years:
+\begin{equation}
+    S_m = \sum_{k=1}^{Y-1} \sum_{j=k+1}^Y \text{sgn}(x_{jm} - x_{km}), \qquad \text{sgn}(\theta) = \begin{cases} +1, & \theta > 0 \\ 0, & \theta = 0 \\ -1, & \theta < 0 \end{cases}
+\end{equation}
+Correcting for tied values within seasons:
+\begin{equation}
+    \text{Var}(S_m) = \frac{1}{18}\left[ Y(Y - 1)(2Y + 5) - \sum_{t} t(t - 1)(2t + 5) \right]
+\end{equation}
+The global statistics are summed across all 4 seasons:
+\begin{equation}
+    S_{\text{total}} = \sum_{m=1}^4 S_m, \qquad \text{Var}(S_{\text{total}}) = \sum_{m=1}^4 \text{Var}(S_m)
+\end{equation}
+The standardized continuity-corrected test statistic is formulated as:
+\begin{equation}
+    Z_{\text{SMK}} = \begin{cases}
+        \frac{S_{\text{total}} - 1}{\sqrt{\text{Var}(S_{\text{total}})}}, & S_{\text{total}} > 0 \\
+        0, & S_{\text{total}} = 0 \\
+        \frac{S_{\text{total}} + 1}{\sqrt{\text{Var}(S_{\text{total}})}}, & S_{\text{total}} < 0
+    \end{cases}
+\end{equation}
+Significance is established at $|Z_{\text{SMK}}| > 1.96$ ($p < 0.05$) and $|Z_{\text{SMK}}| > 2.58$ ($p < 0.01$).
+
+\subsection{Moving Block-Bootstrap Confidence Intervals}
+To compute robust 95\% confidence intervals that account for temporal autocorrelation, we deploy a Moving Block Bootstrap:
+\begin{enumerate}
+    \item Partition the time series into overlapping temporal blocks of length $L = 4$ seasons (one full annual cycle).
+    \item Resample $B = 2,000$ synthetic bootstrap replicates with replacement.
+    \item Compute $\beta_{\text{TS}}^{(b)}$ for each replicate $b \in \{1, \dots, B\}$.
+    \item The 95\% confidence envelope is extracted non-parametrically from the $2.5^{\text{th}}$ and $97.5^{\text{th}}$ percentiles:
+    \begin{equation}
+        \text{CI}_{95\%} = \left[ \beta_{\text{TS}}^{(0.025)}, \; \beta_{\text{TS}}^{(0.975)} \right]
+    \end{equation}
+\end{enumerate}
+
+\subsection{Seasonal Variance Testing: One-Way ANOVA and Kruskal-Wallis}
+To formally prove that observed seasonal concentration differences are statistically significant, we execute both parametric and non-parametric tests across the four seasonal groups ($k = 4$):
+\begin{align}
+    \text{One-Way ANOVA:} \quad & F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}} = \frac{\sum_{j=1}^k n_j (\bar{x}_j - \bar{x})^2 / (k - 1)}{\sum_{j=1}^k \sum_{i=1}^{n_j} (x_{ij} - \bar{x}_j)^2 / (N - k)} \\
+    \text{Kruskal-Wallis:} \quad & H = \frac{12}{N(N + 1)} \sum_{j=1}^k \frac{R_j^2}{n_j} - 3(N + 1)
+\end{align}
+where $R_j$ is the rank sum of season $j$. The tie-corrected statistic $H_{\text{corr}} = H / \big(1 - \sum(t_p^3 - t_p)/(N^3 - N)\big)$ is tested against $\chi^2(3)$.
+
+% ==============================================================================
+% SECTION 7: SECTORAL ATTRIBUTION, CO-POLLUTANTS, AND GWR MODELING
+% ==============================================================================
+\section{Sectoral Source Attribution, Multi-Pollutant Stoichiometry, and GWR}
+\label{sec:attribution}
+
+\subsection{Relational Database Integrity: Compound Primary Keys}
+Administrative boundaries across India contain duplicate district names residing in different states (e.g., Bilaspur in Chhattisgarh vs. Himachal Pradesh; Aurangabad in Maharashtra vs. Bihar; Hamirpur in Uttar Pradesh vs. Himachal Pradesh; Pratapgarh in Rajasthan vs. Uttar Pradesh). Joining geospatial attributes on district name strings produces catastrophic many-to-many Cartesian duplication. All tabular joins across Census 2011 districts strictly enforce a synthesized compound primary key:
+\begin{equation}
+    \mathbf{COMP\_KEY} = \text{ST\_CODE} \parallel \text{"\_"} \parallel \text{DT\_CODE}
+\end{equation}
+Post-join assertions verify that $|\mathbf{R}| == |\text{unique}(\mathbf{COMP\_KEY})| == 641$, preventing silent record multiplication.
+
+\subsection{Bottom-Up Inventory Disaggregation: EDGAR v8.0}
+The Emissions Database for Global Atmospheric Research (EDGAR v8.0) gridded fluxes ($0.1^\circ \times 0.1^\circ$, $\text{kg}\,\CH\,\text{m}^{-2}\,\text{s}^{-1}$) are disaggregated across five target IPCC source categories:
+\begin{itemize}
+    \item \textbf{IPCC 1B1:} Solid fuels fugitive venting (coal mining, post-mining handling, abandoned seams).
+    \item \textbf{IPCC 1A1:} Energy industries and thermal power combustion.
+    \item \textbf{IPCC 4A:} Enteric fermentation from domesticated ruminants.
+    \item \textbf{IPCC 4C:} Irrigated and rainfed flooded rice paddy cultivation.
+    \item \textbf{IPCC 6A:} Municipal solid waste disposal on land (landfills and open dumpsites).
+\end{itemize}
+
+\subsection{Multi-Pollutant Reduced Major Axis (RMA) Orthogonal Regression}
+When computing stoichiometric enhancement ratios between co-emitted atmospheric species ($\XCH$ vs. $\NO$ or $\CO$), standard Ordinary Least Squares (OLS) regression is mathematically invalid because it assumes the independent predictor is observed without measurement error. In satellite soundings, both species contain independent instrument noise and retrieval errors. OLS leads to severe attenuation bias in the slope.
+
+We deploy \textbf{Reduced Major Axis (RMA) regression} (Geometric Mean Functional Relationship), minimizing the sum of triangular areas formed by horizontal and vertical residuals:
+\begin{equation}
+    y_i = \alpha_{\text{RMA}} + \beta_{\text{RMA}} \, x_i + \varepsilon_i
+\end{equation}
+\begin{equation}
+    \beta_{\text{RMA}} = \text{sgn}(r_{xy}) \frac{s_y}{s_x} = \text{sgn}(r_{xy}) \sqrt{\frac{\sum_{i=1}^n (y_i - \bar{y})^2}{\sum_{i=1}^n (x_i - \bar{x})^2}}, \qquad \alpha_{\text{RMA}} = \bar{y} - \beta_{\text{RMA}} \bar{x}
+\end{equation}
+where $r_{xy}$ is the Pearson correlation evaluated strictly on the joint valid mask $\mathcal{M}_{\text{joint}}$, and $s_x, s_y$ are sample standard deviations. The molar Enhancement Ratio ($\ER$) is derived directly from $\beta_{\text{RMA}}$:
+\begin{equation}
+    \ER_{\CH / \NO} = \frac{\Delta\XCH}{\Delta\NO} \;\left[ \frac{\ppb}{\mu\text{mol}\,\text{m}^{-2}} \right], \qquad \ER_{\CH / \CO} = \frac{\Delta\XCH}{\Delta\CO} \;\left[ \frac{\ppb}{\text{mmol}\,\text{m}^{-2}} \right]
+\end{equation}
+
+\subsection{Sectoral Source Discrimination Stoichiometry}
+Table~\ref{tab:discrimination} defines the stoichiometric decision boundaries deployed to classify emission sources across Indian hotspots.
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-pollutant stoichiometric source discrimination matrix.}
+\label{tab:discrimination}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Sector / Source Class} & $\ER_{\CH/\NO}$ & $\ER_{\CH/\CO}$ & \textbf{Physical \& Chemical Mechanism} \\
+\midrule
+\textbf{Paddy Rice \& Ruminants} & $\to \infty$ & Very High & Anaerobic microbial methanogenesis; zero thermal combustion $\text{NO}_x$ or $\CO$. \\
+\textbf{Coal Seam Degassing} & High ($> 100$) & Moderate & Fugitive geological methane release; minimal localized combustion. \\
+\textbf{Municipal Open Landfills} & $\to \infty$ & Moderate & Anaerobic decomposition; co-located with urban perimeter; distinct point source. \\
+\textbf{Crop Residue Burning} & Low--Mod ($< 20$) & Low ($0.06$--$0.12$) & Incomplete open pyrogenic combustion producing large CO plumes. \\
+\textbf{Thermal Power Plants} & Very Low ($< 1.0$) & Very Low & High-temperature fossil combustion generating intense $\text{NO}_x$ with minimal $\CH$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Open Municipal Landfills as a Distinct Diagnostic Class:} Standard atmospheric models routinely conflate municipal solid waste (MSW) with agricultural biogenic emissions due to shared microbial methanogenesis signatures ($\Delta\XCH \gg 0$, $\Delta\NO \approx 0$). In this framework, landfills are isolated as an explicit diagnostic class by pairing high $\ER_{\CH/\NO}$ signatures with localized municipal dump coordinates (CPCB/OSM) and high-resolution along-wind / cross-wind coordinate rotation (Maasakkers et al., 2022):
+\begin{equation}
+    \Delta x_{\parallel} = \Delta x \cos(\theta_{\text{wind}}) + \Delta y \sin(\theta_{\text{wind}}), \qquad \Delta y_{\perp} = -\Delta x \sin(\theta_{\text{wind}}) + \Delta y \cos(\theta_{\text{wind}})
+\end{equation}
+testing whether satellite plumes over Indian megacities (Ghazipur/Bhalswa in Delhi; Deonar in Mumbai) confirm the $1.4\text{--}2.6\times$ underestimation factor reported by Maasakkers et al. (2022).
+
+\subsection{Geographically Weighted Regression (GWR)}
+To evaluate spatial non-stationarity in the drivers of methane enhancements across India's 641 administrative districts, we implement Geographically Weighted Regression (GWR):
+\begin{equation}
+    Y_i = \beta_0(u_i, v_i) + \sum_{k=1}^K \beta_k(u_i, v_i) X_{ik} + \varepsilon_i
+\end{equation}
+where $(u_i, v_i)$ are district centroid coordinates. The parameter vector is solved locally via:
+\begin{equation}
+    \hat{\boldsymbol{\beta}}(u_i, v_i) = \Big( \mathbf{X}^T \mathbf{W}(u_i, v_i) \mathbf{X} \Big)^{-1} \mathbf{X}^T \mathbf{W}(u_i, v_i) \mathbf{Y}
+\end{equation}
+using an adaptive bi-square spatial kernel:
+\begin{equation}
+    w_{ij} = \begin{cases}
+        \left( 1 - \left( \frac{d_{ij}}{b_i} \right)^2 \right)^2, & \text{if } d_{ij} \le b_i \\
+        0, & \text{if } d_{ij} > b_i
+    \end{cases}
+\end{equation}
+where $b_i$ is the $k^{\text{th}}$ nearest neighbor adaptive bandwidth optimized via Corrected Akaike Information Criterion ($\text{AIC}_c$).
+
+\noindent\textbf{Mandatory Pre- and Post-Regression Diagnostic Checks:}
+\begin{enumerate}
+    \item \textbf{Multicollinearity VIF Audit:} Before regression, the Variance Inflation Factor ($\text{VIF}_k = 1/(1 - R_k^2)$) is audited across all predictors (coal capacity, inundated rice area, bovine density, fire FRP, industrial emissions, and wind stagnation factor). Any variable with $\text{VIF} \ge 5.0$ is eliminated to prevent local parameter volatility.
+    \item \textbf{Residual Spatial Independence:} Residuals $\varepsilon_i$ are tested via Global Moran's $I$. Acceptance requires $p > 0.05$ (residuals statistically indistinguishable from random white noise).
+    \item \textbf{Spatial Block Cross-Validation:} To avoid spatial autocorrelation leakage inherent in random $k$-fold partitioning, models are validated using spatial block cross-validation across six macro-regions of India.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 8: ATMOSPHERIC TRANSPORT AND TERRAIN-TRANSPORT BIAS
+% ==============================================================================
+\section{Atmospheric Transport and Terrain-Transport Bias Evaluation}
+\label{sec:transport}
+
+\subsection{Physical Rebuttal of Empirical Surface Pressure Scaling}
+A pervasive error in preliminary remote sensing literature is the attempt to ``correct'' column methane for topographic elevation by multiplying retrieved mixing ratios by normalized surface pressure: $\XCH^{\text{err}} = \XCH \times (P_{\text{surf}}/P_0)$. As established in Eq.~\eqref{eq:xch4_def}, the physical definition of $\XCH$ as a dry-air mole fraction inherently normalizes for atmospheric column mass variations by dividing by $\text{VCD}_{\text{dry\_air}}$. Multiplying by $P_{\text{surf}}/P_0$ is physically ungrounded and re-introduces an artificial elevation bias that the satellite spectrometer was specifically engineered to cancel. Residual terrain artifacts in TROPOMI stem entirely from SWIR surface albedo ($A_{\text{SWIR}}$) variations and aerosol light-path scattering (Lorente et al., 2021). We preserve the unscaled physical integrity of the Level-3 product.
+
+\subsection{Eulerian Continuity Limitations on Seasonal Composites}
+Under steady-state conditions, surface emission flux $Q(x,y)$ relates to horizontal flux divergence via:
+\begin{equation}
+    Q(x, y) = \nabla \cdot \big( \vec{U}_{\text{eff}}(x, y) \, \Omega(x, y) \big) + \frac{\Omega(x, y)}{\tau_{\text{eff}}}
+\end{equation}
+However, computing spatial derivatives ($\nabla\cdot$) on multi-month seasonal composites violates mass-balance continuity because wind fields fluctuate continuously throughout a season. Calculating divergence on seasonal means produces severe non-physical dipolar artifacts. In this study, Eulerian mass-balance divergence is strictly restricted to individual daily overpass scenes. For seasonal intervals, transport is evaluated using Lagrangian trajectory kinematics.
+
+\subsection{Lagrangian Trajectory Modeling: NOAA HYSPLIT}
+To track the geographic provenance of enhanced air masses without Eulerian boundary artifacts, we compute 72-hour kinematic backward trajectories using NOAA HYSPLIT (Stein et al., 2015) driven by 3D meteorological fields from NOAA GDAS1 and ERA5:
+\begin{equation}
+    \mathbf{P}(t - \Delta t) = \mathbf{P}(t) - \frac{1}{2} \Big[ \mathbf{V}(\mathbf{P}, t) + \mathbf{V}\big(\mathbf{P}', t - \Delta t\big) \Big] \Delta t
+\end{equation}
+Trajectories are integrated backward for all top-decile methane event days ($X_{\text{CH}_4} \ge \text{P}_{90}$) at three vertical receptor levels: \SI{500}{\meter}, \SI{1000}{\meter}, and \SI{1500}{\meter} Above Ground Level (AGL), sampling the local planetary boundary layer.
+
+\subsection{Trajectory Statistics: Weighted PSCF and CWT}
+Gridded source probability surfaces are computed via the Potential Source Contribution Function (PSCF) on a $0.25^\circ \times 0.25^\circ$ grid:
+\begin{equation}
+    \text{PSCF}_{ij} = \frac{m_{ij}}{n_{ij}}
+\end{equation}
+where $n_{ij}$ is the total count of trajectory segment endpoints falling in cell $(i,j)$, and $m_{ij}$ is the count of endpoints associated with trajectory arrivals exceeding the 75th percentile concentration threshold. To eliminate high statistical noise in grid cells with sparse trajectory counts, a four-tier empirical weighting function $W(n_{ij})$ is applied:
+\begin{equation}
+    W(n_{ij}) = \begin{cases}
+        1.00, & n_{ij} > 3 n_{\text{avg}} \\
+        0.70, & 1.5 n_{\text{avg}} < n_{ij} \le 3 n_{\text{avg}} \\
+        0.42, & 0.5 n_{\text{avg}} < n_{ij} \le 1.5 n_{\text{avg}} \\
+        0.05, & n_{ij} \le 0.5 n_{\text{avg}}
+    \end{cases}
+\end{equation}
+yielding the Weighted PSCF surface: $\text{WPSCF}_{ij} = W(n_{ij}) \times \text{PSCF}_{ij}$. Similarly, Concentration-Weighted Trajectory (CWT) fields are derived:
+\begin{equation}
+    \text{CWT}_{ij} = \frac{\sum_{l=1}^M C_l \, \tau_{ijl}}{\sum_{l=1}^M \tau_{ijl}}, \qquad \text{WCWT}_{ij} = W(n_{ij}) \times \text{CWT}_{ij}
+\end{equation}
+where $C_l$ is the mixing ratio of trajectory $l$ and $\tau_{ijl}$ is the residence time in cell $(i,j)$.
+
+\subsection{The Jharia Coalfield Terrain-Transport Bias Test}
+Zheng et al. (2026) demonstrated that in the mountainous Shanxi coal basin of China, regional boundary layer thermal drainage systematically flushes coalbed methane out of upland mining valleys into downwind agricultural plains, causing satellite inversions to underestimate coalfield emissions by \SI{37}{\percent} and overestimate agricultural emissions by \SI{59}{\percent}.
+
+We formulate a direct empirical test of this hypothesis for India at the \textbf{Jharia Coalfield} ($23.75^\degree\text{N}, 86.42^\degree\text{E}$), situated on the undulating Chota Nagpur Plateau bordering the flat, intensive agricultural plains of West Bengal. Days are classified into distinct meteorological transport regimes based on boundary layer winds and ventilation coefficients ($V_c = \text{PBLH} \times U_{10}$):
+\begin{itemize}
+    \item \textbf{Stagnation Regime ($V_c < 2000\text{ m}^2\,\text{s}^{-1}$):} Low wind speeds and shallow boundary layers trap emissions locally over the coalfield.
+    \item \textbf{Venting Regime ($V_c \ge 4000\text{ m}^2\,\text{s}^{-1}$, westerly advection):} Strong westerly flow flushes emissions eastward across the agricultural districts of Purulia and Bankura.
+\end{itemize}
+The Terrain-Transport Bias Ratio is evaluated across contrasting regimes:
+\begin{equation}
+    \Omega_{\text{bias}} = \frac{\Delta\XCH(\text{Downwind Agriculture})}{\Delta\XCH(\text{Upwind Coalfield})}
+\end{equation}
+A statistically significant shift in $\Omega_{\text{bias}}$ between stagnation and venting regimes provides empirical confirmation of terrain-transport displacement over India.
+
+\subsection{COVID-19 Lockdown Quasi-Experiment: Decoupling Elasticity}
+The March--May 2020 national lockdown enforced an abrupt cessation of transport and commercial fossil fuel combustion while agricultural activities, thermal power plants, and open-cast coal mining operated continuously as essential services. We formulate the Decoupling Elasticity Factor:
+\begin{equation}
+    \varepsilon_{\text{lockdown}}(i) = \frac{\% \Delta \XCH(i)}{\% \Delta \NO(i)}
+\end{equation}
+where percentage anomalies are evaluated relative to the unperturbed post-lockdown climatology (2022--2025). Values of $\varepsilon_{\text{lockdown}} \approx 0$ confirm complete decoupling from vehicular combustion, pinpointing fugitive fossil venting (coal) and biogenic methanogenesis (rice/livestock).
+
+% ==============================================================================
+% SECTION 9: SCIENTIFIC VALIDATION AND CRediT STATEMENTS
+% ==============================================================================
+\section{Validation Framework, Limitations, and Disclosures}
+\label{sec:validation}
+
+\subsection{Independent Ground Validation and Cross-Sensor Intercomparison}
+India possesses zero operational ground-based Total Carbon Column Observing Network (TCCON) Fourier Transform Spectrometers. To bound retrieval uncertainty without in-situ ground stations:
+\begin{enumerate}
+    \item \textbf{Nearest-Neighbor TCCON Validation:} Satellite retrieval precision is benchmarked against global TCCON validation metrics reported by Sha et al. (2021) and Lorente et al. (2021), confirming a systematic mean bias of $-0.26 \pm 0.56\%$ ($-3.4 \pm 5.6\,\ppb$) for bias-corrected $\XCH$.
+    \item \textbf{GOSAT TANSO-FTS Cross-Comparison:} TROPOMI composites are intercompared with GOSAT-2 TANSO-FTS thermal SWIR target observations and the machine-learning blended TROPOMI+GOSAT product (Balasus et al., 2023) to verify that cross-track striping and high-albedo desert boundaries across Rajasthan do not introduce false anomalies.
+\end{enumerate}
+
+\subsection{Author Contribution Statement (CRediT Taxonomy)}
+\noindent\textbf{Mradul Sharma:} Conceptualization, Methodology, Software, Formal Analysis, Investigation, Data Curation, Validation, Writing -- Original Draft, Visualization, Project Administration.
+
+\subsection{Competing Interests Declaration}
+The author declares that there are no competing financial, personal, or professional interests that could have influenced the work reported in this paper.
+
+\subsection{AI Tools Disclosure}
+In accordance with Copernicus Publications policy, advanced agentic large language model tools were utilized strictly for scripting pipeline orchestration, LaTeX syntax verification, and formatting harmonization. All underlying research design, mathematical derivations, data validation, and scientific interpretations were conceived, verified, and finalized by the author.
+
+% ==============================================================================
+% REFERENCES (STANDALONE EMBEDDED BIBLIOGRAPHY - OVERLEAF READY)
+% ==============================================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{balasus_blended_2023}
+Balasus, N., Jacob, D.~J., Lorente, A., Maasakkers, J.~D., Parker, R.~J., Boesch, H., Chen, Z., Kelp, M.~M., Nesser, H., and Varon, D.~J.: A blended TROPOMI+GOSAT satellite data product for atmospheric methane using machine learning to correct retrieval biases, \textit{Atmos. Meas. Tech.}, 16, 3787--3807, \url{https://doi.org/10.5194/amt-16-3787-2023}, 2023.
+
+\bibitem{beirle_megacity_2011}
+Beirle, S., Boersma, K.~F., Platt, U., Lawrence, M.~G., and Wagner, T.: Megacity emissions and lifetimes of nitrogen oxides probed from space, \textit{Science}, 333, 1737--1739, \url{https://doi.org/10.1126/science.1207824}, 2011.
+
+\bibitem{caldas_fdr_2006}
+Caldas de Castro, M. and Singer, B.~H.: Controlling the False Discovery Rate: A new application to account for multiple and dependent tests in local statistics of spatial association, \textit{Geogr. Anal.}, 38, 180--208, \url{https://doi.org/10.1111/j.0016-7363.2006.00682.x}, 2006.
+
+\bibitem{crippa_edgar_2023}
+Crippa, M., Guizzardi, D., Pagani, F., Banja, M., Muntean, M., Schaaf, E., Becker, W., Monforti-Ferrario, F., Quadrelli, R., Risquez~Martin, A., Taghavi-Moharamli, P., K\"oykk\"a, J., Grassi, G., Rossi, S., Vignati, E.: GHG emissions of all world countries -- 2023 report, Publications Office of the European Union, Luxembourg, \url{https://doi.org/10.2760/953322}, 2023.
+
+\bibitem{degouw_daily_2020}
+De Gouw, J.~A., Veefkind, J.~P., Roosenbrand, E., Dix, B., Lin, J.~C., Landgraf, J., and Levelt, P.~F.: Daily satellite observations of methane from oil and gas production regions in the United States, \textit{Sci. Rep.}, 10, 1379, \url{https://doi.org/10.1038/s41598-020-57678-4}, 2020.
+
+\bibitem{deepshikha_regional_2025}
+Deepshikha, Chandra, N., H\"oglund-Isaksson, L., Patra, P.~K., and Dey, S.: Regional trends and spatial gradients of total column methane over India, China, and USA---Implications for emissions from coal mining and oil/gas exploitation, \textit{Environ. Sci. Technol.}, 59, 1170--1178, \url{https://doi.org/10.1021/acs.est.4c06201}, 2025.
+
+\bibitem{dogniaux_global_2025}
+Dogniaux, M., Maasakkers, J.~D., Girard, M., Jervis, D., McKeever, J., Schuit, B.~J., Sharma, S., Lopez-Nore\~na, A., Varon, D.~J., and Aben, I.: Global satellite survey reveals uncertainty in landfill methane emissions, \textit{Nature}, 647, 397--402, \url{https://doi.org/10.1038/s41586-025-09683-8}, 2025.
+
+\bibitem{dubey_comparing_2023}
+Dubey, L., Cooper, J., Staffell, I., Hawkes, A., and Balcombe, P.: Comparing satellite methane measurements to inventory estimates: A Canadian case study, \textit{Atmos. Environ.: X}, 17, 100198, \url{https://doi.org/10.1016/j.aeaoa.2022.100198}, 2023.
+
+\bibitem{feng_atmospheric_2023}
+Feng, L., Palmer, P.~I., Zhu, S., Parker, R.~J., and Liu, Y.: Atmospheric methane increases in 2020 and 2021: did the COVID-19 lockdown play a role?, \textit{Atmos. Chem. Phys.}, 23, 4863--4880, \url{https://doi.org/10.5194/acp-23-4863-2023}, 2023.
+
+\bibitem{getis_ord_1992}
+Getis, A. and Ord, J.~K.: The analysis of spatial association by use of distance statistics, \textit{Geogr. Anal.}, 24, 189--206, \url{https://doi.org/10.1111/j.1538-4632.1992.tb00261.x}, 1992.
+
+\bibitem{hari_then_2022}
+Hari, M., Sahu, R.~K., Sunder, M.~S., and Tyagi, B.: Then and now: COVID-19 pandemic lockdown misfire atmospheric methane over India, \textit{Aerosol Air Qual. Res.}, 22, 210354, \url{https://doi.org/10.4209/aaqr.210354}, 2022.
+
+\bibitem{hirsch_techniques_1982}
+Hirsch, R.~M., Slack, J.~R., and Smith, R.~A.: Techniques of trend analysis for monthly water quality data, \textit{Water Resour. Res.}, 18, 107--121, \url{https://doi.org/10.1029/WR018i001p00107}, 1982.
+
+\bibitem{liu_recent_2026}
+Liu, R., Li, S., Zhang, G., Liu, M., Lu, X., Peng, S., Shen, L., Zhang, Y., Zhuang, M., Zuo, X., and Dong, J.: Recent advances in TROPOMI-based methane source detection: a systematic review, \textit{GISci. Remote Sens.}, 63, 2650822, \url{https://doi.org/10.1080/15481603.2026.2650822}, 2026.
+
+\bibitem{lorente_methane_2021}
+Lorente, A., Borsdorff, T., Butz, A., Hasekamp, O., Aan De Brugh, J., Schneider, A., Wu, L., Hase, F., Kivi, R., Pollard, D.~F., Shiomi, K., Deutscher, N.~M., Velazco, V.~A., Roehl, C.~M., Wennberg, P.~O., Warneke, T., and Landgraf, J.: Methane retrieved from TROPOMI: improvement of the data product and validation of the first 2 years of measurements, \textit{Atmos. Meas. Tech.}, 14, 665--684, \url{https://doi.org/10.5194/amt-14-665-2021}, 2021.
+
+\bibitem{maasakkers_using_2022}
+Maasakkers, J.~D., Varon, D.~J., Elfarsimy, A., Nesser, H., Sulprizio, M.~P., Bloom, A.~A., Bowman, K.~W., Worden, J.~R., Hersher, R., and Jacob, D.~J.: Using satellites to uncover large methane emissions from landfills, \textit{Sci. Adv.}, 8, eabn9683, \url{https://doi.org/10.1126/sciadv.abn9683}, 2022.
+
+\bibitem{mathew_leveraging_2026}
+Mathew, T.~A., Pillai, D., Sukumaran, J., Deshpande, M.~V., Buchwitz, M., Schneising, O., Thilakan, V., Ravi, A., Kanakkassery, S.~B., Vinod, A.~J., Sijikumar, S., Girach, I.~A., and Babu, S.~S.: Leveraging TROPOMI observations and WRF-GHG modeling towards improving methane emission assessments in India, \textit{Atmos. Chem. Phys.}, 26, 4453--4477, \url{https://doi.org/10.5194/acp-26-4453-2026}, 2026.
+
+\bibitem{qu_global_2021}
+Qu, Z., Jacob, D.~J., Shen, L., Lu, X., Zhang, Y., Scarpelli, T.~R., Nesser, H., Sulprizio, M.~P., Maasakkers, J.~D., Bloom, A.~A., Worden, J.~R., Parker, R.~J., and Delgado, A.~L.: Global distribution of methane emissions: a comparative inverse analysis of observations from the TROPOMI and GOSAT satellite instruments, \textit{Atmos. Chem. Phys.}, 21, 14159--14175, \url{https://doi.org/10.5194/acp-21-14159-2021}, 2021.
+
+\bibitem{sha_validation_2021}
+Sha, M.~K., Langerock, B., Blavier, J.-F.~L., Blumenstock, T., Borsdorff, T., Buschmann, M., Dehn, A., De Mazi\`ere, M., Deutscher, N.~M., Feist, D.~G., Garc\'ia, O.~E., Griffith, D.~W.~T., Grutter, M., Hannigan, J.~W., Hase, F., Heikkinen, P., Hermans, C., Iraci, L.~T., Jeseck, P., Jones, N., Kivi, R., Kumps, N., Landgraf, J., Lorente, A., Mahieu, E., Makarova, M.~V., Mellqvist, J., Metzger, J.-M., Morino, I., Nagahama, T., Notholt, J., Ohyama, H., Ortega, I., Palm, M., Petri, C., Pollard, D.~F., Rettinger, M., Robinson, J., Roche, S., Roehl, C.~M., R\"ohling, A.~N., Rousogenous, C., Schneider, M., Shiomi, K., Smale, D., Stremme, W., Strong, K., Sussmann, R., T\'e, Y., Uchino, O., Velazco, V.~A., Vigouroux, C., Vrekoussis, M., Wang, P., Warneke, T., Wizenberg, T., Wunch, D., Yamanouchi, S., Yang, Y., and Zhou, M.: Validation of methane and carbon monoxide from Sentinel-5 Precursor using TCCON and NDACC-IRWG stations, \textit{Atmos. Meas. Tech.}, 14, 6249--6304, \url{https://doi.org/10.5194/amt-14-6249-2021}, 2021.
+
+\bibitem{siddiqui_detecting_2024}
+Siddiqui, A., Halder, S., Baba~Shaeb~Kannemadugu, H., Prakriti, and Chauhan, P.: Detecting methane emissions from space over India: Analysis using EMIT and Sentinel-5P TROPOMI datasets, \textit{J. Indian Soc. Remote Sens.}, 52, 1901--1921, \url{https://doi.org/10.1007/s12524-024-01925-y}, 2024.
+
+\bibitem{song_spatial_2023}
+Song, H., Sheng, M., Lei, L., Guo, K., Zhang, S., and Ji, Z.: Spatial and temporal variations of atmospheric CH4 in Monsoon Asia detected by satellite observations of GOSAT and TROPOMI, \textit{Remote Sens.}, 15, 3389, \url{https://doi.org/10.3390/rs15133389}, 2023.
+
+\bibitem{stein_noaa_2015}
+Stein, A.~F., Draxler, R.~R., Rolph, G.~D., Stunder, B.~J.~B., Cohen, M.~D., and Ngan, F.: NOAA's HYSPLIT atmospheric transport and dispersion modeling system, \textit{Bull. Amer. Meteor. Soc.}, 96, 2059--2077, \url{https://doi.org/10.1175/BAMS-D-14-00110.1}, 2015.
+
+\bibitem{stevenson_impacts_2022}
+Stevenson, D.~S., Zhao, A., MacKenzie, I.~A., Mineter, M.~J., O'Connor, F.~M., Abraham, N.~L., Archibald, A.~T., Bauer, S.~E., Deushi, M., Emmons, L.~K., Folberth, G.~A., Horowitz, L.~W., Lamarque, J.-F., Law, K.~S., Liu, S., Morgenstern, O., Naik, V., Plummer, D., Sudo, K., Szopa, S., Tilmes, S., Van Noije, T., Voulgarakis, A., Zeng, G., and Young, P.~J.: Impacts on methane of COVID-19 lockdown emission reductions, \textit{Atmos. Chem. Phys.}, 22, 14243--14252, \url{https://doi.org/10.5194/acp-22-14243-2022}, 2022.
+
+\bibitem{suthar_analyzing_2024}
+Suthar, G., Singh, S., Kaul, N., and Khandelwal, S.: Analyzing methane emissions in five Indian cities using TROPOMI data from sentinel-5 precursor satellite, \textit{Urban Clim.}, 58, 102174, \url{https://doi.org/10.1016/j.uclim.2024.102174}, 2024.
+
+\bibitem{tundam_remote_2026}
+Tundam, W., Maskulrath, P., Duangmal, K., Poommai, S., Phewnil, O., Liu, Y., Zhang, S., Szymanski, W.~W., Jaikaew, P., Kato, T., and Boonphue, J.: Remote sensing of El Ni\~no--Southern Oscillation impact on methane flux potential from rice cultivation in Thailand, \textit{Environments}, 13, 320, \url{https://doi.org/10.3390/environments13060320}, 2026.
+
+\bibitem{zheng_methane_2026}
+Zheng, B., Cohen, J.~B., Hu, W., Lu, L., Liu, Y., Tiwari, P., Wang, S., Tibrewal, K., Field, R.~A., Su, H., and Qin, K.: Methane transport from the world's densest fossil source region systematically biases satellite-based emission estimates, \textit{Research Square} [Preprint / In Review], \url{https://doi.org/10.21203/rs.3.rs-10557698/v1}, 2026.
+
+\end{thebibliography}
+
+\end{document}

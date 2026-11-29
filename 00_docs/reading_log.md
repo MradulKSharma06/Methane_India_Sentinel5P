@@ -1,6 +1,6 @@
 # Literature Synthesis & Research Gap Matrix
 
-This document summarizes the 15 priority literature studies foundational to the **Methane Over India (2020–2025)** research investigation, linking specific findings to project methodology.
+This document summarizes the 18 priority literature studies foundational to the **Methane Over India (2020–2025)** research investigation, linking specific findings to project methodology.
 
 ---
 
@@ -23,6 +23,9 @@ This document summarizes the 15 priority literature studies foundational to the 
 | `qu_global_2021` | Qu et al. (2021) | TROPOMI + GOSAT Inversion | Noted large inversion artifacts over Asian rice basins due to seasonal cloudiness. | Mandates strict quantitative reporting of seasonal data density (Monsoon gap). |
 | `lorente_methane_2021` | Lorente et al. (2021) | S5P RemoTeC Algorithm | Updated surface albedo correction and validated against TCCON (-3.4 ± 5.6 ppb). | Supports our strict adherence to bias-corrected XCH4 band with `qa_value >= 0.5`. |
 | `hari_then_2022` | Hari et al. (2022) | TROPOMI over India | Analyzed atmospheric methane behavior over India during COVID-19 lockdown anomalies. | Informs our 2020 baseline analysis, separating industrial slowdown from agricultural background. |
+| `maasakkers_using_2022` | Maasakkers et al. (2022) | TROPOMI + Wind-Rotation (Global/India) | Pioneered TROPOMI wind-rotation pinpointing; identified Ghazipur (Delhi) and Kanjurmarg (Mumbai) as super-emitters (1.4–2.6x higher than inventories). | Direct methodological template for sub-pixel landfill source pinpointing and EDGAR 6A validation. |
+| `dogniaux_global_2025` | Dogniaux et al. (2025) | High-Res Satellite Survey (Global/Nature) | Surveyed 151 global waste sites; demonstrated lack of correlation between satellite fluxes and bottom-up models, distinguishing open dumps from managed landfills. | Framework for interpreting massive emission divergence at Indian unmanaged open dumpsites. |
+| `stein_noaa_2015` | Stein et al. (2015) | NOAA HYSPLIT Model Description | Foundational description of the HYSPLIT atmospheric transport and dispersion modeling system; kinematic backward trajectory integration, receptor modeling framework. | Core transport engine for 72-hour backward trajectories, PSCF/CWT receptor statistics, and the Jharia terrain-transport bias test [H1]. |
 
 ---
 
@@ -35,7 +38,10 @@ This document summarizes the 15 priority literature studies foundational to the 
    While Zheng et al. (2026) revealed that complex topography displaces coal-mine methane plumes over agricultural basins in China, this hypothesis has **never been tested in India**. We specifically examine the Jharia coalfield situated in the Chota Nagpur Plateau and its interaction with the adjacent downwind Gangetic plain.
 
 3. **Unresolved Top-Down vs. Bottom-Up Sectoral Divergence:**
-   Previous studies report national divergence between EDGAR and satellite inversions (e.g., Mathew et al., 2026), but fail to isolate which specific IPCC sectors (1B1 coal vs. 4C rice vs. 4A livestock) drive the mismatch. We perform a spatialized, sector-by-sector attribution.
+   Previous studies report national divergence between EDGAR and satellite inversions (e.g., Mathew et al., 2026), but fail to isolate which specific IPCC sectors (1B1 coal vs. 4C rice vs. 4A livestock vs. 6A waste) drive the mismatch. We perform a spatialized, sector-by-sector attribution.
 
 4. **Under-utilization of Trajectory Statistics (PSCF/CWT):**
    HYSPLIT trajectory statistics are widely applied for Indian aerosol/PM2.5 research, but remain largely unexploited for attributing satellite-observed methane hotspots back to upstream source origins.
+
+5. **Unaccounted Municipal Waste & Landfill Super-Emitters:**
+   While recent global satellite surveys (Dogniaux et al., 2025; Maasakkers et al., 2022) identify major Indian landfills (Ghazipur, Kanjurmarg, Jawaharnagar) as top global point sources, national models frequently underestimate emissions by $1.4 - 2.6\times$ and risk conflating biogenic dumpsite plumes with urban combustion. We deploy co-pollutant discrimination ($\Delta XCH_4 / \Delta NO_2 \gg 1$) and ERA5 wind-rotation to isolate dumpsite plumes across major Indian metropolitan areas.

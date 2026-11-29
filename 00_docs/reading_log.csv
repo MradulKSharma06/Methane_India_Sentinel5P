@@ -14,3 +14,6 @@ qu_global_2021,2021,Qu,Atmos. Chem. Phys.,10.5194/acp-21-14159-2021,Global Inver
 lorente_methane_2021,2021,Lorente,Atmos. Meas. Tech.,10.5194/amt-14-665-2021,Retrieval Algorithm,RemoTeC algorithm update albedo correction and TCCON validation (-3.4 ppb bias),Reviewed
 de_gouw_daily_2020,2020,De Gouw,Sci. Rep.,10.1038/s41598-020-57678-4,Co-pollutant Tracers,Correlation of TROPOMI methane with NO2 over fossil fuel basins,Reviewed
 tundam_remote_2026,2026,Tundam,Environments,10.3390/environments13060320,Rice & Climate,ENSO and precipitation impacts on seasonal satellite methane in Asian rice systems,Reviewed
+maasakkers_using_2022,2022,Maasakkers,Sci. Adv.,10.1126/sciadv.abn9683,Landfill Attribution,TROPOMI wind-rotation method isolating super-emitters including Ghazipur and Kanjurmarg (1.4-2.6x inventory underestimate),Reviewed
+dogniaux_global_2025,2025,Dogniaux,Nature,10.1038/s41586-025-09683-8,Landfill Survey,Global satellite survey of 151 waste sites contrasting unmanaged open dumps vs. engineered landfills; demonstrates bottom-up discrepancy,Reviewed
+stein_noaa_2015,2015,Stein,Bull. Amer. Meteor. Soc.,10.1175/BAMS-D-14-00110.1,Transport Modeling,Foundational description of NOAA HYSPLIT atmospheric transport and dispersion modeling system used for backward trajectory analysis,Reviewed

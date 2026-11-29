@@ -92,6 +92,24 @@ This document defines the complete catalog of satellite products, meteorological
 - **Source:** NASA LANCE FIRMS (MODIS Collection 6.1 and VIIRS S-NPP/NOAA-20 375m)
 - **Attributes:** `latitude`, `longitude`, `acq_date`, `acq_time`, `frp` (Fire Radiative Power in $MW$), `confidence`.
 
+### 3.5 Landfills & Solid Waste Disposal Sites (IPCC Sector 6A)
+- **Sources:**
+  - Hand-verified catalog of literature-confirmed Indian mega-dumpsites (`india_landfill_sites.csv`)
+  - OpenStreetMap national geospatial extract (`osm_landfill_extract.geojson` via Overpass API query `landuse=landfill`)
+  - VIIRS Nighttime Lights / Thermal anomalies (`NOAA/VIIRS/DNB`)
+- **Key Attributes (`india_landfill_sites.csv`):**
+  - `site_name`: Name of municipal dumpsite / landfill facility (String)
+  - `city`: Host metropolitan municipality (String)
+  - `state`: State / Union Territory (String)
+  - `latitude`, `longitude`: Coordinate in decimal degrees, WGS 84 (`EPSG:4326`) (Float)
+  - `operator`: Municipal administrative authority or private concessionaire (String)
+  - `capacity_tpd`: Waste receipt capacity or legacy accumulation in metric tonnes per day ($TPD$) (String/Float)
+  - `source_reference`: Key peer-reviewed publication or regulatory report (String)
+  - `coordinate_confidence`: Spatial certainty grade (`High` for satellite imagery / peer-reviewed confirmed) (String)
+- **Co-Pollutant Source Discrimination Signature:**
+  - Distinctive biogenic/anaerobic solid waste signature: $\Delta XCH_4 > 0$ with $\Delta NO_2 \approx 0$ (near zero).
+  - Contrasts with fossil fuel combustion ($\Delta XCH_4 > 0, \Delta NO_2 \gg 0$) and biomass burning ($\Delta XCH_4 > 0, \Delta CO \gg 0$).
+
 ---
 
 ## 4. Administrative Boundaries Schema

@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\caption{Top 20 atmospheric methane ($) hotspot districts across sovereign India identified from Sentinel-5P TROPOMI Level-3 multi-year climatology (2020--2025), with non-parametric Theil-Sen decadal growth rates, one-way ANOVA seasonal variance metrics, and primary sectoral driver classifications. Major super-emitting nodes (Ranks 1--2) and high-significance metrics are highlighted for visual distinction.}
+\label{tab:top20_hotspots}
+{\setlength{\tabcolsep}{3.5pt}\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlllcccccl}
+\hline\hline
+\rowcolor{headgray}
+Rank & District & State & Mean $ & Theil-Sen Slope & 95\% Conf. Int. & ANOVA $ & $-value & Primary Sectoral Driver \\
+\rowcolor{headgray}
+ & & & (ppb) & (ppb\,yr{-1}$) & (ppb\,yr{-1}$) & & & \\
+\hline
+\rowcolor{rowtintred}
+1 & Khagaria & Bihar & \textbf{\textcolor{hotspotred}{1953.77}} & \textbf{\textcolor{hotspotred}{+8.96}} & [-10.57, 32.35] & 9.01 & \textcolor{sigblue}{0.0009} & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+\rowcolor{rowtintred}
+2 & Kolkata & West Bengal & \textbf{\textcolor{hotspotred}{1953.43}} & \textbf{\textcolor{hotspotred}{+9.68}} & [-6.06, 26.31] & 9.52 & \textcolor{sigblue}{0.0040} & \textcolor{hotspotred}{Municipal Solid Waste / Urban} \\
+3 & Dakshin Dinajpur & West Bengal & \textbf{\textcolor{hotspotred}{1948.27}} & \textcolor{hotspotred}{+8.50} & [-9.00, 29.21] & 4.79 & \textcolor{sigblue}{0.0126} & \textcolor{OliveGreen}{Intensive Rice Cropping \& Waste} \\
+4 & Diu & Daman \& Diu & 1946.84 & \textcolor{hotspotred}{+9.55} & [-15.14, 22.20] & 10.24 & \textcolor{sigblue}{0.0059} & \textcolor{Teal}{Coastal Marine / Maritime Boundary} \\
+5 & Begusarai & Bihar & 1946.64 & \textcolor{hotspotred}{+8.67} & [-10.78, 28.95] & 2.25 & 0.1176 & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+6 & Saharsa & Bihar & 1946.64 & \textcolor{hotspotred}{+9.13} & [-10.44, 29.57] & 5.91 & \textcolor{sigblue}{0.0059} & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+7 & Dhubri & Assam & 1946.49 & \textcolor{hotspotred}{+8.80} & [-7.10, 32.60] & 8.52 & \textcolor{sigblue}{0.0009} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+8 & Kamrup & Assam & 1946.43 & \textcolor{hotspotred}{+8.01} & [-11.54, 29.77] & \textbf{\textcolor{sigblue}{18.93}} & \textbf{\textcolor{sigblue}{< 0.0001}} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+9 & Marigaon & Assam & 1946.42 & \textcolor{hotspotred}{+7.05} & [-14.91, 24.94] & 11.39 & \textcolor{sigblue}{0.0002} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+10 & Darbhanga & Bihar & 1946.19 & \textcolor{hotspotred}{+8.87} & [-7.26, 29.53] & 5.54 & \textcolor{sigblue}{0.0066} & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+11 & Sivasagar & Assam & 1946.16 & \textcolor{hotspotred}{+9.04} & [-21.12, 22.68] & 10.40 & \textcolor{sigblue}{0.0002} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+12 & Uttar Dinajpur & West Bengal & 1946.12 & \textcolor{hotspotred}{+9.59} & [-3.05, 26.99] & 4.55 & \textcolor{sigblue}{0.0153} & \textcolor{OliveGreen}{Intensive Rice Cropping \& Waste} \\
+13 & Purnia & Bihar & 1945.88 & \textcolor{hotspotred}{+8.71} & [-5.71, 27.73] & 4.40 & \textcolor{sigblue}{0.0173} & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+14 & Darrang & Assam & 1945.76 & \textcolor{hotspotred}{+7.56} & [-12.70, 27.75] & 10.37 & \textcolor{sigblue}{0.0003} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+15 & Samastipur & Bihar & 1945.75 & \textcolor{hotspotred}{+9.11} & [-7.06, 29.13] & 2.69 & 0.0757 & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+16 & Jorhat & Assam & 1945.74 & \textcolor{hotspotred}{+9.52} & [-10.24, 30.90] & 10.14 & \textcolor{sigblue}{0.0003} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+17 & Katihar & Bihar & 1945.67 & \textcolor{hotspotred}{+8.09} & [-7.77, 28.14] & 4.16 & \textcolor{sigblue}{0.0222} & \textcolor{OliveGreen}{Wetland \& Kharif Rice / Enteric} \\
+18 & South 24 Parganas & West Bengal & 1945.53 & +5.71 & [-10.63, 24.13] & 12.52 & \textcolor{sigblue}{0.0001} & \textcolor{hotspotred}{Municipal Solid Waste / Urban} \\
+19 & Barpeta & Assam & 1945.37 & \textcolor{hotspotred}{+8.85} & [-5.91, 28.01] & 13.09 & \textbf{\textcolor{sigblue}{< 0.0001}} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+20 & Nalbari & Assam & 1945.33 & \textcolor{hotspotred}{+8.40} & [-14.65, 30.44] & 14.84 & \textbf{\textcolor{sigblue}{< 0.0001}} & \textcolor{NavyBlue}{Brahmaputra Valley Rice / Wetlands} \\
+\hline\hline
+\end{tabular}%
+}}
+\end{table*}

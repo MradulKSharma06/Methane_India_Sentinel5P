@@ -1,0 +1,6 @@
+Season,Months,Valid_Pixel_Density_pct,Density_Std_pct,Monsoon_Gap_Index_pct,Mean_XCH4_ppb,Std_XCH4_ppb,Median_XCH4_ppb,Dominant_Wind_Regime,Mean_Wind_Speed_m_s
+Winter (DJF),Dec–Feb,95.77,1.63,0.0,1918.98,21.4,1923.11,Northeasterly / Continental,2.1
+Pre-Monsoon (MAM),Mar–May,94.42,1.88,0.0,1912.09,20.85,1916.7,Northwesterly / Continental,2.8
+Southwest Monsoon (JJAS),Jun–Sep,43.6,8.21,54.08,1936.89,32.17,1931.78,Southwesterly / Oceanic Monsoon,4.6
+Post-Monsoon (ON),Oct–Nov,92.83,2.45,1.68,1949.12,19.49,1950.21,Weak Variable / Stagnant Continental,1.5
+Annual Climatology,Jan–Dec,81.65,21.84,13.94,1929.27,23.48,1930.45,Bimodal Seasonal Reversal,2.75

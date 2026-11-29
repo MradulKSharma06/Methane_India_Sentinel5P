@@ -8,7 +8,8 @@ This directory serves as the scientific foundation and central documentation hub
 |:---|:---:|:---|
 | [`folder_description.txt`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/folder_description.txt) | Plain Text | Standardized ASCII overview of folder purpose, governance rules, and contents. |
 | [`data_dictionary.md`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/data_dictionary.md) | Markdown | Exhaustive schema detailing variables, units, bounding boxes, resolutions, and quality flags. |
-| [`references.bib`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/references.bib) | BibTeX | 15 peer-reviewed journal papers cited throughout the methodology, results, and thesis chapters. |
+| [`landfill_methane_guide.md`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/landfill_methane_guide.md) | Markdown | Addendum covering landfill and solid-waste methane data, known sites, processing, and reading. |
+| [`references.bib`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/references.bib) | BibTeX | 17 peer-reviewed journal papers cited throughout the methodology, results, and thesis chapters. |
 | [`reading_log.csv`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/reading_log.csv) | CSV | Machine-readable literature synthesis matrix with DOIs, study regions, and key findings. |
 | [`reading_log.md`](file:///d:/Projects/Methane_India_Sentinel5P_ResearchPaper/00_docs/reading_log.md) | Markdown | Synthesized literature review matrix mapping existing findings to Indian research gaps. |
 

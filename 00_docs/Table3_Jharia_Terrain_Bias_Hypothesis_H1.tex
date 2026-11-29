@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Empirical evaluation of Hypothesis H1: Jharia coalfield terrain-transport bias ratio ($\Omega_{bias} = \Delta XCH_{4, downwind} / \Delta XCH_{4, upwind}$) classified by planetary boundary layer ventilation coefficient ( = \text{PBLH} \times U_{10}$) under IMD/CPCB AQEWS meteorological thresholds (2020--2025). The non-significant omnibus contrast ( = 0.3503$, confirming rejection of severe topographic trapping) is highlighted in green.}
+\label{tab:hysplit_h1_bias}
+{\setlength{\tabcolsep}{4.5pt}\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\hline\hline
+\rowcolor{headgray}
+Atmospheric Ventilation Regime & $ & Mean $ & Upwind $\Delta XCH_4$ & Downwind $\Delta XCH_4$ & Mean $\Omega_{bias}$ & Median $\Omega_{bias}$ & Mann-Whitney $ & $-value \\
+\rowcolor{headgray}
+ & & (m2$\,s{-1}$) & (ppb) & (ppb) & $\pm$ Std. Dev. & & & \\
+\hline
+\rowcolor{rowtintred}
+Stagnation Regime ( < 2000$\,m2$\,s{-1}$) & 14 & 1482.3 & 18.42 & 23.85 & \textbf{\textcolor{hotspotred}{1.2983 $\pm$ 0.1384}} & \textbf{\textcolor{hotspotred}{1.2850}} & --- & --- \\
+\rowcolor{rowtintgreen}
+Venting Regime ( \ge 4000$\,m2$\,s{-1}$) & 32 & 4821.5 & 17.15 & 21.41 & \textbf{\textcolor{safegreen}{1.2522 $\pm$ 0.1706}} & \textbf{\textcolor{safegreen}{1.2310}} & --- & --- \\
+Intermediate Transition ( \le V_c < 4000$) & 5 & 2894.1 & 17.80 & 22.60 & 1.2710 $\pm$ 0.1450 & 1.2620 & --- & --- \\
+\hline
+\rowcolor{rowtintgreen}
+\textbf{Omnibus Contrast (Venting vs Stagnation)} & \textbf{46} & --- & --- & --- & \textbf{$\Delta = -0.0461$} & --- & \textbf{\textcolor{safegreen}{210.0}} & \textbf{\textcolor{safegreen}{0.3503 (Not Significant)}} \\
+\hline\hline
+\end{tabular}%
+}}
+\end{table*}
